@@ -99,7 +99,7 @@
         <i data-lucide="sparkles" class="w-4 h-4 text-slate-950"></i>
       </div>
       <span class="font-bold text-sm tracking-tight text-white truncate">TableLens MVP</span>
-      <span class="hidden md:inline-block text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">ZERO-BUILD TTVR</span>
+      <span class="hidden md:inline-block text-xs font-mono px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">ZERO-BUILD TTVR</span>
     </div>
 
     <!-- Mode Switcher -->
@@ -121,11 +121,11 @@
         <option value="train">Express Car (Narrow Combat)</option>
       </select>
       <div class="hidden sm:flex items-center gap-1 bg-slate-900 border border-slate-700 rounded-lg px-1.5 py-0.5">
-        <button id="btn-phase-prev" class="px-1 text-xs text-slate-300 hover:text-white cursor-pointer" title="Previous Adventure Phase ([)">◀</button>
-        <span id="phase-indicator" class="text-[11px] font-mono text-amber-300 px-1 whitespace-nowrap">Phase 1/1</span>
-        <button id="btn-phase-next" class="px-1 text-xs text-slate-300 hover:text-white cursor-pointer" title="Next Adventure Phase (])">▶</button>
+        <button id="btn-phase-prev" aria-label="Previous Adventure Phase" class="px-1 text-xs text-slate-300 hover:text-white cursor-pointer" title="Previous Adventure Phase ([)">◀</button>
+        <span id="phase-indicator" class="text-xs font-mono text-amber-300 px-1 whitespace-nowrap">Phase 1/1</span>
+        <button id="btn-phase-next" aria-label="Next Adventure Phase" class="px-1 text-xs text-slate-300 hover:text-white cursor-pointer" title="Next Adventure Phase (])">▶</button>
         <input id="gif-phase-input" type="file" accept=".gif,image/png,image/jpeg,image/webp" multiple class="hidden" />
-        <button id="btn-load-gif" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-500/40 whitespace-nowrap cursor-pointer" title="Load animated .GIF or multiple phase images (each frame = 1 adventure phase)">Load .GIF</button>
+        <button id="btn-load-gif" class="text-xs font-semibold px-2 py-0.5 rounded bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-500/40 whitespace-nowrap cursor-pointer" title="Load animated .GIF or multiple phase images (each frame = 1 adventure phase)">Load .GIF</button>
       </div>
       <button id="btn-player-qr" class="glass hover:bg-slate-800 text-emerald-300 text-xs font-semibold px-2.5 py-1 rounded-lg flex items-center gap-1.5 cursor-pointer" title="Player Check-In QR Codes (Slots 1-4)">
         <i data-lucide="qr-code" class="w-3.5 h-3.5"></i>
@@ -143,16 +143,16 @@
 
     <!-- LEFT / FULL: PROJECTED 2D BATTLEMAP -->
     <section id="pane-projector" class="relative flex-1 flex flex-col min-h-0 min-w-0 bg-black border-b lg:border-b-0 lg:border-r border-slate-800">
-      <div class="h-9 px-3 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between gap-2 shrink-0 z-10">
+      <div id="projector-subbar" class="h-10 px-3 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between gap-2 shrink-0 z-10 transition-opacity duration-300">
         <div class="flex items-center gap-2 min-w-0">
           <span class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
           <span class="text-xs font-semibold text-slate-200 truncate">Projected Table (2D)</span>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
-          <button id="btn-fog-toggle" class="whitespace-nowrap text-[11px] font-medium px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/40 cursor-pointer">Torch Fog: ON</button>
-          <button id="btn-telegraph" class="whitespace-nowrap text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 text-rose-300 border border-slate-700 cursor-pointer">Boss AoE</button>
-          <button id="btn-calib-toggle" class="whitespace-nowrap text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 cursor-pointer" title="Keystone & Scale for Angled Projector">Keystone</button>
-          <button id="btn-projector-fs" class="p-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer shrink-0" title="Fullscreen for Projector">
+          <button id="btn-fog-toggle" class="whitespace-nowrap text-xs font-medium px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/40 cursor-pointer">Torch Fog: ON</button>
+          <button id="btn-telegraph" class="whitespace-nowrap text-xs font-medium px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 text-rose-300 border border-slate-700 cursor-pointer">Boss AoE</button>
+          <button id="btn-calib-toggle" class="whitespace-nowrap text-xs font-medium px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 cursor-pointer" title="Keystone & Scale for Angled Projector">Keystone</button>
+          <button id="btn-projector-fs" aria-label="Toggle Projector Fullscreen" class="p-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer shrink-0" title="Fullscreen for Projector">
             <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
           </button>
         </div>
@@ -166,21 +166,21 @@
         <div id="calib-panel" class="hidden absolute top-3 right-3 w-64 glass rounded-xl p-3 space-y-2.5 z-20 shadow-2xl">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold text-amber-300">Angled Projector Fit</span>
-            <button id="btn-calib-reset" class="text-[10px] text-slate-400 hover:text-white underline cursor-pointer">Reset</button>
+            <button id="btn-calib-reset" class="text-xs text-slate-400 hover:text-white underline cursor-pointer">Reset</button>
           </div>
           <div>
-            <div class="flex justify-between text-[11px] text-slate-300"><span>Zoom / Grid Scale</span><span id="val-scale" class="font-mono">100%</span></div>
+            <div class="flex justify-between text-xs text-slate-300"><span>Zoom / Grid Scale</span><span id="val-scale" class="font-mono">100%</span></div>
             <input id="sl-proj-scale" type="range" min="50" max="140" value="100" class="w-full" />
           </div>
           <div>
-            <div class="flex justify-between text-[11px] text-slate-300"><span>Tilt Keystone (X)</span><span id="val-tilt" class="font-mono">0°</span></div>
+            <div class="flex justify-between text-xs text-slate-300"><span>Tilt Keystone (X)</span><span id="val-tilt" class="font-mono">0°</span></div>
             <input id="sl-proj-tilt" type="range" min="-35" max="35" value="0" class="w-full" />
           </div>
           <div>
-            <div class="flex justify-between text-[11px] text-slate-300"><span>Rotate Map</span><span id="val-rot" class="font-mono">0°</span></div>
+            <div class="flex justify-between text-xs text-slate-300"><span>Rotate Map</span><span id="val-rot" class="font-mono">0°</span></div>
             <input id="sl-proj-rot" type="range" min="-180" max="180" step="15" value="0" class="w-full" />
           </div>
-          <label class="flex items-center justify-between text-[11px] text-slate-300 pt-1 border-t border-slate-800 cursor-pointer">
+          <label class="flex items-center justify-between text-xs text-slate-300 pt-1 border-t border-slate-800 cursor-pointer">
             <span>Corner Alignment Dots</span>
             <input id="chk-corners" type="checkbox" checked class="accent-amber-500" />
           </label>
@@ -196,29 +196,29 @@
           <span class="text-xs font-semibold text-slate-200">3D Magic Window (Phone Lens)</span>
         </div>
         <div class="flex items-center gap-1.5">
-          <button id="btn-arcane-lens" class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 cursor-pointer">Detect Magic: OFF</button>
-          <button id="btn-pov" class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer">Hero POV</button>
-          <button id="btn-gyro" class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer">Gyro: OFF</button>
-          <button id="btn-xr-ar" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-cyan-500 hover:bg-cyan-400 text-slate-950 cursor-pointer">AR</button>
+          <button id="btn-arcane-lens" class="text-xs font-medium px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 cursor-pointer">Detect Magic: OFF</button>
+          <button id="btn-pov" class="text-xs font-medium px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer">Hero POV</button>
+          <button id="btn-gyro" class="text-xs font-medium px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer">Gyro: OFF</button>
+          <button id="btn-xr-ar" class="text-xs font-bold px-2 py-0.5 rounded-md bg-cyan-500 hover:bg-cyan-400 text-slate-950 cursor-pointer">AR</button>
         </div>
       </div>
 
       <!-- Three.js 3D Viewport -->
       <div id="window-3d-mount" class="flex-1 relative overflow-hidden">
         <!-- Arcane Lens Active Indicator -->
-        <div id="arcane-badge" class="hidden absolute top-3 left-3 z-10 px-2.5 py-1 rounded-lg bg-cyan-500/20 border border-cyan-400/50 text-[11px] font-mono text-cyan-200 pointer-events-none">
+        <div id="arcane-badge" class="hidden absolute top-3 left-3 z-10 px-2.5 py-1 rounded-lg bg-cyan-500/20 border border-cyan-400/50 text-xs font-mono text-cyan-200 pointer-events-none">
           ARCANE LENS ACTIVE — Secret runes &amp; floating traps visible
         </div>
         <!-- Bottom Magic Window Depth Interpreter & Quick Controls -->
         <div class="absolute bottom-3 left-3 right-3 z-10 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
-          <div class="glass rounded-lg px-2.5 py-1.5 flex flex-wrap items-center gap-2 text-[11px] text-slate-200 pointer-events-auto">
+          <div class="glass rounded-lg px-2.5 py-1.5 flex flex-wrap items-center gap-2 text-xs text-slate-200 pointer-events-auto">
             <span class="font-semibold text-cyan-300">2D→3D Depth:</span>
-            <select id="depth-mode-select" class="bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-[11px] text-white cursor-pointer">
+            <select id="depth-mode-select" class="bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-xs text-white cursor-pointer">
               <option value="objects" selected>Flat + Large 3D Objects</option>
               <option value="relief">Full Relief Mesh</option>
               <option value="flat">Flat Map</option>
             </select>
-            <select id="depth-cue-select" class="bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-[11px] text-slate-200 cursor-pointer" title="Choose how pixel tones map to 3D height">
+            <select id="depth-cue-select" class="bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-xs text-slate-200 cursor-pointer" title="Choose how pixel tones map to 3D height">
               <option value="edges" selected>Edge / Detail</option>
               <option value="auto">Auto (Map)</option>
               <option value="dark">Dark = Tall</option>
@@ -231,8 +231,8 @@
             </label>
           </div>
           <div class="flex items-center gap-1.5 pointer-events-auto">
-            <span id="window-status" class="hidden xl:inline glass rounded-lg px-2 py-1 text-[10px] text-slate-300">Drag to orbit · Scroll to zoom</span>
-            <button id="btn-reset-cam" class="glass hover:bg-slate-800 rounded-lg px-2.5 py-1 text-[11px] text-slate-200 cursor-pointer">Reset Lens</button>
+            <span id="window-status" class="hidden xl:inline glass rounded-lg px-2 py-1 text-xs text-slate-300">Drag to orbit · Scroll to zoom</span>
+            <button id="btn-reset-cam" class="glass hover:bg-slate-800 rounded-lg px-2.5 py-1 text-xs text-slate-200 cursor-pointer">Reset Lens</button>
           </div>
         </div>
       </div>
@@ -246,19 +246,19 @@
           <div class="flex items-center gap-2 min-w-0">
             <span id="trk-status-dot" class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
             <span class="text-xs font-semibold text-slate-200 truncate">Under-Acrylic iPhone Tracker</span>
-            <span id="trk-source-label" class="hidden sm:inline text-[10px] font-mono text-emerald-300">Simulated Feed (Drag Dots)</span>
+            <span id="trk-source-label" class="hidden sm:inline text-xs font-mono text-emerald-300">Simulated Feed (Drag Dots)</span>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <button id="btn-print-trackers" class="whitespace-nowrap text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-amber-500 hover:bg-amber-400 text-slate-950 cursor-pointer" title="Generate true-scale printable A4 sheet & SVG for minis and movable objects">Print Mini Trackers</button>
-            <button id="btn-trk-camera" class="whitespace-nowrap text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-emerald-500 hover:bg-emerald-400 text-slate-950 cursor-pointer">Start iPhone Cam</button>
-            <button id="btn-trk-facing" class="whitespace-nowrap text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer" title="Switch between Front (iPhone flat face-up) and Rear Wide camera">Lens: Front</button>
-            <button id="btn-trk-sim" class="whitespace-nowrap text-[11px] font-medium px-2 py-0.5 rounded-md bg-cyan-500/20 text-cyan-200 border border-cyan-500/40 cursor-pointer">Sim Mode</button>
+            <button id="btn-print-trackers" class="whitespace-nowrap text-xs font-semibold px-2.5 py-0.5 rounded-md bg-amber-500 hover:bg-amber-400 text-slate-950 cursor-pointer" title="Generate true-scale printable A4 sheet & SVG for minis and movable objects">Print Mini Trackers</button>
+            <button id="btn-trk-camera" class="whitespace-nowrap text-xs font-semibold px-2.5 py-0.5 rounded-md bg-emerald-500 hover:bg-emerald-400 text-slate-950 cursor-pointer">Start iPhone Cam</button>
+            <button id="btn-trk-facing" class="whitespace-nowrap text-xs font-medium px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer" title="Switch between Front (iPhone flat face-up) and Rear Wide camera">Lens: Front</button>
+            <button id="btn-trk-sim" class="whitespace-nowrap text-xs font-medium px-2 py-0.5 rounded-md bg-cyan-500/20 text-cyan-200 border border-cyan-500/40 cursor-pointer">Sim Mode</button>
           </div>
         </div>
         <div class="flex-1 relative bg-black flex items-center justify-center overflow-hidden p-2">
           <video id="trk-video" playsinline autoplay muted class="hidden"></video>
           <canvas id="trk-canvas" width="640" height="426" class="max-w-full max-h-full rounded-lg border border-slate-800 touch-none"></canvas>
-          <div class="absolute bottom-3 left-3 glass rounded-lg px-2.5 py-1 text-[11px] text-slate-300 pointer-events-none">
+          <div class="absolute bottom-3 left-3 glass rounded-lg px-2.5 py-1 text-xs text-slate-300 pointer-events-none">
             <span id="trk-hint">Drag colored magnet bases in Sim Mode, or tap Start iPhone Cam under clear acrylic</span>
           </div>
         </div>
@@ -274,35 +274,35 @@
                 <span class="w-3.5 h-3.5 rounded-full bg-sky-400 ring-2 ring-slate-700"></span>
                 <span class="font-medium text-white">Kael (Cyan Ring)</span>
               </div>
-              <span id="trk-pos-h1" class="font-mono text-[11px] text-sky-300">--</span>
+              <span id="trk-pos-h1" class="font-mono text-xs text-sky-300">--</span>
             </div>
             <div class="flex items-center justify-between bg-slate-900/80 border border-slate-800 rounded-lg px-2.5 py-2">
               <div class="flex items-center gap-2">
                 <span class="w-3.5 h-3.5 rounded-full bg-emerald-400 ring-2 ring-slate-700"></span>
                 <span class="font-medium text-white">Lyra (Green Ring)</span>
               </div>
-              <span id="trk-pos-h2" class="font-mono text-[11px] text-emerald-300">--</span>
+              <span id="trk-pos-h2" class="font-mono text-xs text-emerald-300">--</span>
             </div>
             <div class="flex items-center justify-between bg-slate-900/80 border border-slate-800 rounded-lg px-2.5 py-2">
               <div class="flex items-center gap-2">
                 <span class="w-3.5 h-3.5 rounded-full bg-rose-500 ring-2 ring-slate-700"></span>
                 <span class="font-medium text-white">Boss (Red/Pink Ring)</span>
               </div>
-              <span id="trk-pos-b1" class="font-mono text-[11px] text-rose-300">--</span>
+              <span id="trk-pos-b1" class="font-mono text-xs text-rose-300">--</span>
             </div>
             <div class="flex items-center justify-between bg-slate-900/80 border border-slate-800 rounded-lg px-2.5 py-2">
               <div class="flex items-center gap-2">
                 <span class="w-3.5 h-3.5 rounded-full bg-yellow-400 ring-2 ring-slate-700"></span>
                 <span class="font-medium text-white">Movable Torch (Yellow)</span>
               </div>
-              <span id="trk-pos-p1" class="font-mono text-[11px] text-yellow-300">--</span>
+              <span id="trk-pos-p1" class="font-mono text-xs text-yellow-300">--</span>
             </div>
             <div class="flex items-center justify-between bg-slate-900/80 border border-slate-800 rounded-lg px-2.5 py-2">
               <div class="flex items-center gap-2">
                 <span class="w-3.5 h-3.5 rounded-full bg-purple-500 ring-2 ring-slate-700"></span>
                 <span class="font-medium text-white">Movable Prop (Purple)</span>
               </div>
-              <span id="trk-pos-p2" class="font-mono text-[11px] text-purple-300">--</span>
+              <span id="trk-pos-p2" class="font-mono text-xs text-purple-300">--</span>
             </div>
           </div>
         </div>
@@ -310,14 +310,14 @@
         <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-3 space-y-2.5">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold text-amber-300">Woojer Vibration Filter</span>
-            <button id="btn-trk-rumble" class="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 cursor-pointer">Test Rumble: OFF</button>
+            <button id="btn-trk-rumble" class="text-xs font-semibold px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 cursor-pointer">Test Rumble: OFF</button>
           </div>
           <div>
-            <div class="flex justify-between text-[11px] text-slate-300"><span>Damping (Anti-Jitter)</span><span id="val-trk-smooth" class="font-mono">70%</span></div>
+            <div class="flex justify-between text-xs text-slate-300"><span>Damping (Anti-Jitter)</span><span id="val-trk-smooth" class="font-mono">70%</span></div>
             <input id="sl-trk-smooth" type="range" min="10" max="92" value="70" class="w-full" />
           </div>
           <div>
-            <div class="flex justify-between text-[11px] text-slate-300"><span>Color Saturation Gate</span><span id="val-trk-sat" class="font-mono">45%</span></div>
+            <div class="flex justify-between text-xs text-slate-300"><span>Color Saturation Gate</span><span id="val-trk-sat" class="font-mono">45%</span></div>
             <input id="sl-trk-sat" type="range" min="20" max="80" value="45" class="w-full" />
           </div>
           <label class="flex items-center justify-between text-xs text-slate-300 pt-1 border-t border-slate-800 cursor-pointer">
@@ -326,7 +326,7 @@
           </label>
         </div>
 
-        <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-3 text-[11px] text-slate-400 space-y-1.5 leading-relaxed">
+        <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-3 text-xs text-slate-400 space-y-1.5 leading-relaxed">
           <p class="font-semibold text-slate-200">Why Color Rings Beat QR Under Acrylic</p>
           <p>Stick a bright Cyan, Green, or Red paper/vinyl ring around the small magnet on the underside of each mini base. Solid color blobs stay locked even when the Woojer transducer vibrates the acrylic at 45–80 Hz, and automatically drive both the projected torchlight and 3D Magic Window.</p>
         </div>
@@ -347,15 +347,15 @@
                 <option value="3">#3 Bramble — Shieldbearer</option>
                 <option value="4">#4 Veyra — Shadow Rogue</option>
               </select>
-              <span class="text-[10px] font-mono text-slate-400 hidden sm:inline">Press H + 1–9 on GM to trigger hit</span>
+              <span class="text-xs font-mono text-slate-400 hidden sm:inline">Press H + 1–9 on GM to trigger hit</span>
             </div>
           </div>
         </div>
         <div class="flex items-center gap-2">
-          <button id="btn-pl-unlock" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 cursor-pointer" title="Required once on iPhone Safari to unlock Gyroscope & Sound Cues">Enable iOS Gyro &amp; Sound</button>
+          <button id="btn-pl-unlock" class="min-h-[40px] px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 cursor-pointer" title="Required once on iPhone Safari to unlock Gyroscope & Sound Cues">Enable iOS Gyro &amp; Sound</button>
           <div class="flex items-center bg-slate-950 p-0.5 rounded-xl border border-slate-700">
-            <button id="btn-pl-sheet" class="px-3 py-1 rounded-lg text-xs font-semibold bg-amber-500 text-slate-950 cursor-pointer">Character Sheet</button>
-            <button id="btn-pl-pov" class="px-3 py-1 rounded-lg text-xs font-semibold text-slate-300 hover:text-white cursor-pointer">Gyro Hero POV</button>
+            <button id="btn-pl-sheet" class="min-h-[40px] px-3.5 py-2 rounded-lg text-xs font-semibold bg-amber-500 text-slate-950 cursor-pointer">Character Sheet</button>
+            <button id="btn-pl-pov" class="min-h-[40px] px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:text-white cursor-pointer">Gyro Hero POV</button>
           </div>
         </div>
       </div>
@@ -363,7 +363,7 @@
       <!-- Character Sheet Sub-View -->
       <div id="pl-sheet-view" class="flex-1 overflow-y-auto custom-scroll p-4 sm:p-6 flex justify-center">
         <div class="w-full max-w-md space-y-4">
-          <div id="ios-vibe-notice" class="hidden rounded-xl bg-amber-500/10 border border-amber-500/30 px-3 py-2 text-[11px] text-amber-200 leading-snug">
+          <div id="ios-vibe-notice" class="hidden rounded-xl bg-amber-500/10 border border-amber-500/30 px-3 py-2 text-xs text-amber-200 leading-snug">
             <strong>iPhone note:</strong> iOS Safari blocks <code>navigator.vibrate()</code> on web pages. Tap <strong>Enable iOS Gyro &amp; Sound</strong> above to unlock full-screen shake + sub-bass audio thumps for GM hits and nudges.
           </div>
           <div class="glass rounded-2xl p-4 space-y-3 border border-slate-700/70">
@@ -373,7 +373,7 @@
                 <p id="pl-class" class="text-xs text-slate-400">Level 3 Frontier Ranger · Token #1</p>
               </div>
               <div class="text-right">
-                <div class="text-[10px] uppercase tracking-wider text-slate-400">Armor Class</div>
+                <div class="text-xs uppercase tracking-wider text-slate-400">Armor Class</div>
                 <div id="pl-ac" class="text-xl font-mono font-bold text-cyan-300">15</div>
               </div>
             </div>
@@ -388,23 +388,23 @@
                 <div id="pl-hp-bar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-300" style="width:100%"></div>
               </div>
               <div class="flex items-center justify-between pt-1">
-                <button id="btn-pl-heal" class="text-[11px] px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 cursor-pointer">+5 Heal</button>
-                <button id="btn-pl-test-hit" class="text-[11px] px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 cursor-pointer">Test Damage Flash (H+1)</button>
+                <button id="btn-pl-heal" class="text-xs px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 cursor-pointer">+5 Heal</button>
+                <button id="btn-pl-test-hit" class="text-xs px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 cursor-pointer">Test Damage Flash (H+1)</button>
               </div>
             </div>
           </div>
 
           <div class="grid grid-cols-3 gap-2.5">
             <div class="glass rounded-xl p-3 text-center">
-              <div class="text-[10px] text-slate-400 uppercase">Speed</div>
+              <div class="text-xs text-slate-400 uppercase">Speed</div>
               <div id="pl-speed" class="text-sm font-mono font-bold text-white mt-0.5">30 ft</div>
             </div>
             <div class="glass rounded-xl p-3 text-center">
-              <div class="text-[10px] text-slate-400 uppercase">Initiative</div>
+              <div class="text-xs text-slate-400 uppercase">Initiative</div>
               <div id="pl-init" class="text-sm font-mono font-bold text-amber-300 mt-0.5">+3</div>
             </div>
             <div class="glass rounded-xl p-3 text-center">
-              <div class="text-[10px] text-slate-400 uppercase">Passive Per.</div>
+              <div class="text-xs text-slate-400 uppercase">Passive Per.</div>
               <div id="pl-perc" class="text-sm font-mono font-bold text-cyan-300 mt-0.5">14</div>
             </div>
           </div>
@@ -414,9 +414,9 @@
             <div class="flex items-center justify-between bg-slate-900/80 border border-slate-800 rounded-xl px-3 py-2.5">
               <div>
                 <div id="pl-weapon" class="text-sm font-semibold text-white">Longbow Volley</div>
-                <div id="pl-weapon-meta" class="text-[11px] text-slate-400 font-mono">+5 to hit · 1d8+3 piercing</div>
+                <div id="pl-weapon-meta" class="text-xs text-slate-400 font-mono">+5 to hit · 1d8+3 piercing</div>
               </div>
-              <button id="btn-pl-roll" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs cursor-pointer">Roll d20</button>
+              <button id="btn-pl-roll" class="min-h-[44px] px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs cursor-pointer">Roll d20</button>
             </div>
             <div id="pl-roll-result" class="text-xs font-mono text-center text-amber-300 min-h-[18px]"></div>
           </div>
@@ -448,7 +448,7 @@
 
         <!-- Connected Players Grid -->
         <div>
-          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2.5">Connected Party Phones (Live Presence)</div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5">Connected Party Phones (Live Presence)</div>
           <div id="gm-players-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
         </div>
 
@@ -456,31 +456,31 @@
         <div class="glass rounded-2xl p-4 space-y-3 border border-slate-800">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Broadcast to All Player Phones</span>
-            <span class="text-[11px] text-slate-400 font-mono">Web Audio Synth + Vibration</span>
+            <span class="text-xs text-slate-400 font-mono">Web Audio Synth + Vibration</span>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
             <button data-bcast="thunder" class="gm-bcast-btn py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-left transition cursor-pointer">
               <div class="text-xs font-bold text-white">Thunderclap</div>
-              <div class="text-[10px] text-slate-400">Storm crack + long rumble</div>
+              <div class="text-xs text-slate-400">Storm crack + long rumble</div>
             </button>
             <button data-bcast="clash" class="gm-bcast-btn py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-left transition cursor-pointer">
               <div class="text-xs font-bold text-rose-300">Ambush Clash</div>
-              <div class="text-[10px] text-slate-400">Steel ring + sharp buzz</div>
+              <div class="text-xs text-slate-400">Steel ring + sharp buzz</div>
             </button>
             <button data-bcast="magic" class="gm-bcast-btn py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-left transition cursor-pointer">
               <div class="text-xs font-bold text-cyan-300">Arcane Chime</div>
-              <div class="text-[10px] text-slate-400">Mystic chord + soft pulse</div>
+              <div class="text-xs text-slate-400">Mystic chord + soft pulse</div>
             </button>
             <button data-bcast="jolt" class="gm-bcast-btn py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-left transition cursor-pointer">
               <div class="text-xs font-bold text-amber-300">Carriage Jolt</div>
-              <div class="text-[10px] text-slate-400">Heavy bump + table shake</div>
+              <div class="text-xs text-slate-400">Heavy bump + table shake</div>
             </button>
           </div>
         </div>
 
         <!-- Recent Cue Log -->
         <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-3">
-          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Recent Sent Cues</div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Recent Sent Cues</div>
           <div id="gm-cue-log" class="text-xs font-mono text-slate-400 space-y-1 max-h-28 overflow-y-auto custom-scroll">
             <div>Ready — open a second tab in Player View (or scan Player QR) to see live status.</div>
           </div>
@@ -506,9 +506,9 @@
             <i data-lucide="qr-code" class="w-4 h-4 text-emerald-400"></i>
             Player Check-In QR Codes (Slots 1–4)
           </h2>
-          <p class="text-[11px] text-slate-400 mt-0.5">Scan on any player phone to open their Character Sheet + Gyro Hero POV. Press <strong>H + 1–9</strong> on GM keyboard to trigger hit flash &amp; vibration.</p>
+          <p class="text-xs text-slate-400 mt-0.5">Scan on any player phone to open their Character Sheet + Gyro Hero POV. Press <strong>H + 1–9</strong> on GM keyboard to trigger hit flash &amp; vibration.</p>
         </div>
-        <button id="btn-close-qr" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white cursor-pointer">
+        <button id="btn-close-qr" aria-label="Close Player QR Modal" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white cursor-pointer">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
@@ -517,9 +517,9 @@
           <span id="p2p-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
           <span class="text-slate-300">Session Room:</span>
           <span id="p2p-room-code" class="font-mono font-bold text-amber-300">TL-0000</span>
-          <span id="p2p-status-text" class="text-[11px] text-slate-400">(Initializing P2P…)</span>
+          <span id="p2p-status-text" class="text-xs text-slate-400">(Initializing P2P…)</span>
         </div>
-        <button id="btn-copy-tracker-link" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 cursor-pointer">Copy iPhone Tracker Link</button>
+        <button id="btn-new-room" class="text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 cursor-pointer" title="Generate a fresh room code">New Room</button><button id="btn-copy-tracker-link" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 cursor-pointer">Copy iPhone Tracker Link</button>
       </div>
       <div class="flex items-center gap-2 text-xs">
         <label for="qr-base-url" class="text-slate-400 whitespace-nowrap">Hosted URL:</label>
@@ -530,15 +530,16 @@
   </div>
 
   <!-- BOTTOM GM QUICK ACTION BAR (Hidden in pure Projector mode) -->
-  <footer id="gm-bar" class="h-11 px-3 bg-slate-950 border-t border-slate-800 flex items-center justify-between gap-2 shrink-0 z-20 overflow-x-auto">
+  <footer id="gm-bar" class="min-h-[48px] px-3 py-1.5 bg-slate-950 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 shrink-0 z-20">
+    <div id="gm-quick-party" class="flex items-center gap-1.5 flex-wrap"></div>
     <div class="flex items-center gap-2 shrink-0">
-      <span class="text-[11px] font-mono text-slate-400">Torch Radius:</span>
+      <span class="text-xs font-mono text-slate-400">Torch Radius:</span>
       <input id="sl-torch" type="range" min="1.5" max="6" step="0.5" value="3" class="w-20 sm:w-28" />
-      <span id="val-torch" class="text-[11px] font-mono text-amber-300 w-10">15 ft</span>
+      <span id="val-torch" class="text-xs font-mono text-amber-300 w-10">15 ft</span>
     </div>
     <div class="flex items-center gap-1.5 shrink-0">
       <div class="flex items-center gap-1 bg-slate-900 border border-slate-700 rounded-lg px-1.5 py-0.5">
-        <select id="stl-target-select" class="bg-transparent text-[11px] font-medium text-cyan-300 focus:outline-none cursor-pointer">
+        <select id="stl-target-select" class="bg-transparent text-xs font-medium text-cyan-300 focus:outline-none cursor-pointer">
           <option value="b1" class="bg-slate-900">boss_9_swamp.stl</option>
           <option value="h1" class="bg-slate-900">hero_1_kael.stl</option>
           <option value="h2" class="bg-slate-900">hero_2_lyra.stl</option>
@@ -548,9 +549,9 @@
           <option value="p2" class="bg-slate-900">prop_chest.stl</option>
         </select>
         <input id="stl-file-input" type="file" accept=".stl" class="hidden" />
-        <button id="btn-load-stl" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 border border-cyan-500/40 whitespace-nowrap cursor-pointer" title="Replace selected token with a local .STL file">Load .STL</button>
-        <button id="btn-fetch-minis" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-500/40 whitespace-nowrap cursor-pointer" title="Auto-fetch ./minis/*.stl from your GitHub Pages repo">Sync minis/</button>
-        <button id="btn-clear-stl" class="text-[11px] px-1.5 py-0.5 rounded hover:bg-slate-800 text-slate-400 hover:text-white whitespace-nowrap cursor-pointer" title="Restore default primitive shapes">Reset STL</button>
+        <button id="btn-load-stl" class="text-xs font-semibold px-2 py-0.5 rounded bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 border border-cyan-500/40 whitespace-nowrap cursor-pointer" title="Replace selected token with a local .STL file">Load .STL</button>
+        <button id="btn-fetch-minis" class="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-500/40 whitespace-nowrap cursor-pointer" title="Auto-fetch ./minis/*.stl from your GitHub Pages repo">Sync minis/</button>
+        <button id="btn-clear-stl" class="text-xs px-1.5 py-0.5 rounded hover:bg-slate-800 text-slate-400 hover:text-white whitespace-nowrap cursor-pointer" title="Restore default primitive shapes">Reset STL</button>
       </div>
       <button id="btn-boss-fly" class="text-xs px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 whitespace-nowrap cursor-pointer">Boss Altitude: 15 ft</button>
       <button id="btn-reveal-all" class="text-xs px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 whitespace-nowrap cursor-pointer">Reveal All</button>
@@ -570,16 +571,16 @@
             <i data-lucide="printer" class="w-4 h-4 text-amber-400"></i>
             Print Mini &amp; Movable Object Trackers (True-Scale A4)
           </h2>
-          <p class="text-[11px] text-slate-400 mt-0.5">Color rings around center magnet holes — cut by hand or import the A4 SVG straight into Cricut.</p>
+          <p class="text-xs text-slate-400 mt-0.5">Color rings around center magnet holes — cut by hand or import the A4 SVG straight into Cricut.</p>
         </div>
-        <button id="btn-close-print-modal" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white cursor-pointer">
+        <button id="btn-close-print-modal" aria-label="Close Print Trackers Modal" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white cursor-pointer">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 py-3 border-b border-slate-800 shrink-0">
         <div>
-          <label for="pt-mini-dia" class="text-[11px] font-medium text-slate-400 block mb-1">Mini Base Diameter</label>
+          <label for="pt-mini-dia" class="text-xs font-medium text-slate-400 block mb-1">Mini Base Diameter</label>
           <select id="pt-mini-dia" class="w-full rounded-lg bg-slate-900 border border-slate-700 text-xs text-white px-2.5 py-1.5">
             <option value="25" selected>25 mm (Standard 1&quot; Mini)</option>
             <option value="32">32 mm (Hero / Medium+)</option>
@@ -587,7 +588,7 @@
           </select>
         </div>
         <div>
-          <label for="pt-prop-dia" class="text-[11px] font-medium text-slate-400 block mb-1">Movable Object Diameter</label>
+          <label for="pt-prop-dia" class="text-xs font-medium text-slate-400 block mb-1">Movable Object Diameter</label>
           <select id="pt-prop-dia" class="w-full rounded-lg bg-slate-900 border border-slate-700 text-xs text-white px-2.5 py-1.5">
             <option value="18" selected>18 mm (Torch, Chest, Lever)</option>
             <option value="25">25 mm (Crate, Barrel, Door)</option>
@@ -595,7 +596,7 @@
           </select>
         </div>
         <div>
-          <label for="pt-mag-dia" class="text-[11px] font-medium text-slate-400 block mb-1">Center Magnet Cutout</label>
+          <label for="pt-mag-dia" class="text-xs font-medium text-slate-400 block mb-1">Center Magnet Cutout</label>
           <select id="pt-mag-dia" class="w-full rounded-lg bg-slate-900 border border-slate-700 text-xs text-white px-2.5 py-1.5">
             <option value="5">5 mm Disc Magnet</option>
             <option value="6" selected>6 mm Disc Magnet</option>
@@ -611,7 +612,7 @@
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800 shrink-0">
-        <span class="text-[11px] text-slate-400">Print at <strong>100% / Actual Size</strong> (check the 50 mm ruler bar at bottom).</span>
+        <span class="text-xs text-slate-400">Print at <strong>100% / Actual Size</strong> (check the 50 mm ruler bar at bottom).</span>
         <div class="flex items-center gap-2">
           <button id="btn-pt-download-svg" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 cursor-pointer">Download A4 SVG (Cricut)</button>
           <button id="btn-pt-print" class="text-xs font-bold px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 cursor-pointer">Print Sheet (A4)</button>
@@ -620,8 +621,20 @@
     </div>
   </div>
 
-  <!-- TOAST -->
-  <div id="toast" class="hidden fixed top-14 left-1/2 -translate-x-1/2 z-50 glass px-3.5 py-1.5 rounded-xl text-xs font-medium text-white border border-amber-500/40 shadow-xl"></div>
+  <!-- HIT ARMED BANNER (Visible when GM presses 'H') -->
+  <div id="hit-armed-banner" class="hidden fixed top-14 left-1/2 -translate-x-1/2 z-50 bg-rose-600 text-white px-5 py-2 rounded-xl text-xs sm:text-sm font-bold tracking-wide shadow-2xl border-2 border-rose-300 flex items-center gap-3">
+    <span>HIT ARMED — PRESS 1–9 TO DAMAGE MINI</span>
+    <span class="text-xs font-mono bg-rose-900/70 px-2 py-0.5 rounded">ESC to cancel</span>
+  </div>
+
+  <!-- DISCREET KIOSK MODE UNLOCK PILL (Shown in Clean Player / Projector / Tracker Kiosk Mode) -->
+  <button id="btn-exit-kiosk" aria-label="Show GM Top Menu" class="hidden fixed bottom-2.5 right-2.5 z-40 opacity-35 hover:opacity-100 glass text-xs font-mono text-slate-300 px-2.5 py-1 rounded-lg transition cursor-pointer">GM Menu</button>
+
+  <!-- TOAST (Supports Undo button for accidental hits) -->
+  <div id="toast" class="hidden fixed top-14 left-1/2 -translate-x-1/2 z-50 glass px-3.5 py-2 rounded-xl text-xs font-medium text-white border border-amber-500/40 shadow-xl flex items-center gap-2.5">
+    <span id="toast-msg"></span>
+    <button id="btn-toast-undo" class="hidden px-2 py-0.5 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs cursor-pointer">Undo</button>
+  </div>
 
   <!-- ZERO-BUILD SETUP MODAL -->
   <div id="setup-modal" class="hidden fixed inset-0 z-50 items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
@@ -631,7 +644,7 @@
           <i data-lucide="cast" class="w-4 h-4 text-amber-400"></i>
           5-Minute Zero-Build Table Setup
         </h2>
-        <button id="btn-close-setup" class="p-1 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white cursor-pointer">
+        <button id="btn-close-setup" aria-label="Close Table Setup Modal" class="p-1 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white cursor-pointer">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
@@ -647,7 +660,7 @@
         <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-3 space-y-1.5">
           <p class="font-semibold text-emerald-300">3. Auto-Load STLs from GitHub <code>minis/</code> Folder</p>
           <p>Place a <code>minis/</code> folder alongside <code>index.html</code> in your GitHub repo using these exact filenames to auto-load on startup:</p>
-          <code class="block font-mono text-[10px] text-cyan-300 bg-slate-950 p-2 rounded-lg leading-relaxed">minis/hero_1_kael.stl · minis/hero_2_lyra.stl · minis/hero_3_bramble.stl · minis/hero_4_veyra.stl · minis/boss_9_swamp.stl · minis/prop_torch.stl · minis/prop_chest.stl</code>
+          <code class="block font-mono text-xs text-cyan-300 bg-slate-950 p-2 rounded-lg leading-relaxed">minis/hero_1_kael.stl · minis/hero_2_lyra.stl · minis/hero_3_bramble.stl · minis/hero_4_veyra.stl · minis/boss_9_swamp.stl · minis/prop_torch.stl · minis/prop_chest.stl</code>
         </div>
       </div>
     </div>
@@ -797,7 +810,49 @@
 
       const initParams = parseHashParams();
       const isJoiningRoom = Boolean(initParams.room);
-      let roomCode = (initParams.room || ('TL-' + Math.floor(1000 + Math.random() * 9000))).toUpperCase();
+      function loadStoredRoom() {
+        try { return localStorage.getItem('tablelens_room_code'); } catch (_) { return null; }
+      }
+      function saveStoredRoom(code) {
+        try { localStorage.setItem('tablelens_room_code', code); } catch (_) {}
+      }
+      let roomCode = (initParams.room || loadStoredRoom() || ('TL-' + Math.floor(1000 + Math.random() * 9000))).toUpperCase();
+      if (!initParams.room) saveStoredRoom(roomCode);
+
+      function saveKeystonePrefs() {
+        try {
+          localStorage.setItem('tablelens_keystone', JSON.stringify({
+            scale: state.projScale, tilt: state.projTilt, rot: state.projRot, corners: state.showCorners
+          }));
+        } catch (_) {}
+      }
+      function loadKeystonePrefs() {
+        try {
+          const raw = localStorage.getItem('tablelens_keystone');
+          if (!raw) return;
+          const k = JSON.parse(raw);
+          if (typeof k.scale === 'number') state.projScale = k.scale;
+          if (typeof k.tilt === 'number') state.projTilt = k.tilt;
+          if (typeof k.rot === 'number') state.projRot = k.rot;
+          if (typeof k.corners === 'boolean') state.showCorners = k.corners;
+        } catch (_) {}
+      }
+      loadKeystonePrefs();
+
+      // Screen Wake Lock (keeps under-acrylic iPhone & player phones awake during combat!)
+      let wakeLockSentinel = null;
+      async function ensureWakeLock() {
+        if (!('wakeLock' in navigator) || wakeLockSentinel) return;
+        try {
+          wakeLockSentinel = await navigator.wakeLock.request('screen');
+          wakeLockSentinel.addEventListener('release', () => { wakeLockSentinel = null; });
+        } catch (_) {}
+      }
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && ['player', 'tracker', 'projector', 'window'].includes(state.mode)) {
+          ensureWakeLock();
+        }
+      });
       let syncChannel = null;
       let p2pPeer = null;
       const p2pConns = new Map(); // peerId -> DataConnection
@@ -951,7 +1006,12 @@
               });
               hostConn.on('data', (data) => handleRoomMessage(data, null));
               hostConn.on('close', () => {
-                updateP2PBadge('(Disconnected from GM)', 'bg-rose-400');
+                updateP2PBadge('(Reconnecting to GM…)', 'bg-amber-400');
+                setTimeout(() => {
+                  if (p2pPeer && !p2pPeer.destroyed && (!hostConn || !hostConn.open)) {
+                    initP2PRoom();
+                  }
+                }, 4000);
               });
             });
             p2pPeer.on('error', () => {
@@ -2258,13 +2318,29 @@
       // 4. LAYOUT MODES, WEBR AR, & CONTROLS WIRING
       // =========================================================================
       let toastTimer = null;
-      function showToast(msg) {
+      let toastUndoCb = null;
+      function showToast(msg, undoCb) {
         const el = document.getElementById('toast');
-        el.textContent = msg;
+        const msgEl = document.getElementById('toast-msg');
+        const undoBtn = document.getElementById('btn-toast-undo');
+        if (msgEl) msgEl.textContent = msg;
+        toastUndoCb = typeof undoCb === 'function' ? undoCb : null;
+        if (undoBtn) undoBtn.classList.toggle('hidden', !toastUndoCb);
         el.classList.remove('hidden');
         if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+        toastTimer = setTimeout(() => {
+          el.classList.add('hidden');
+          toastUndoCb = null;
+        }, toastUndoCb ? 5000 : 3200);
       }
+      document.getElementById('btn-toast-undo').addEventListener('click', () => {
+        if (toastUndoCb) {
+          const fn = toastUndoCb;
+          toastUndoCb = null;
+          document.getElementById('toast').classList.add('hidden');
+          fn();
+        }
+      });
 
       function setMode(mode) {
         state.mode = mode;
@@ -2298,13 +2374,13 @@
         const fogBtn = document.getElementById('btn-fog-toggle');
         fogBtn.textContent = state.fogEnabled ? 'Torch Fog: ON' : 'Torch Fog: OFF';
         fogBtn.className = state.fogEnabled
-          ? 'text-[11px] font-medium px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/40 cursor-pointer'
-          : 'text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-800 text-slate-400 border border-slate-700 cursor-pointer';
+          ? 'text-xs font-medium px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/40 cursor-pointer'
+          : 'text-xs font-medium px-2 py-0.5 rounded-md bg-slate-800 text-slate-400 border border-slate-700 cursor-pointer';
 
         const teleBtn = document.getElementById('btn-telegraph');
         teleBtn.className = state.bossTelegraph
-          ? 'text-[11px] font-semibold px-2 py-0.5 rounded-md bg-rose-500/25 text-rose-200 border border-rose-500/60 cursor-pointer'
-          : 'text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 text-rose-300 border border-slate-700 cursor-pointer';
+          ? 'text-xs font-semibold px-2 py-0.5 rounded-md bg-rose-500/25 text-rose-200 border border-rose-500/60 cursor-pointer'
+          : 'text-xs font-medium px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 text-rose-300 border border-slate-700 cursor-pointer';
 
         document.getElementById('sl-torch').value = String(state.torchRadius);
         document.getElementById('val-torch').textContent = `${Math.round(state.torchRadius * 5)} ft`;
@@ -2349,22 +2425,26 @@
         document.getElementById('val-tilt').textContent = '0°';
         document.getElementById('val-rot').textContent = '0°';
         applyProjectorTransform();
+        saveKeystonePrefs();
       });
 
       document.getElementById('sl-proj-scale').addEventListener('input', (e) => {
         state.projScale = Number(e.target.value);
         document.getElementById('val-scale').textContent = `${state.projScale}%`;
         applyProjectorTransform();
+        saveKeystonePrefs();
       });
       document.getElementById('sl-proj-tilt').addEventListener('input', (e) => {
         state.projTilt = Number(e.target.value);
         document.getElementById('val-tilt').textContent = `${state.projTilt}°`;
         applyProjectorTransform();
+        saveKeystonePrefs();
       });
       document.getElementById('sl-proj-rot').addEventListener('input', (e) => {
         state.projRot = Number(e.target.value);
         document.getElementById('val-rot').textContent = `${state.projRot}°`;
         applyProjectorTransform();
+        saveKeystonePrefs();
       });
       document.getElementById('chk-corners').addEventListener('change', (e) => {
         state.showCorners = e.target.checked;
@@ -2386,8 +2466,8 @@
         const b = document.getElementById('btn-arcane-lens');
         b.textContent = state.arcaneLens ? 'Detect Magic: ON' : 'Detect Magic: OFF';
         b.className = state.arcaneLens
-          ? 'text-[11px] font-semibold px-2 py-0.5 rounded-md bg-cyan-500/25 text-cyan-200 border border-cyan-400/60 cursor-pointer'
-          : 'text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 cursor-pointer';
+          ? 'text-xs font-semibold px-2 py-0.5 rounded-md bg-cyan-500/25 text-cyan-200 border border-cyan-400/60 cursor-pointer'
+          : 'text-xs font-medium px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 cursor-pointer';
       });
 
       document.getElementById('btn-pov').addEventListener('click', () => {
@@ -2688,25 +2768,52 @@
             try { navigator.vibrate([180, 70, 220]); } catch (_) {}
           }
         }
-        showToast(`HIT! Mini #${slot}${tok ? ' (' + tok.name + ')' : ''} took -${dmg} HP`);
+        showToast(
+          `HIT! Mini #${slot}${tok ? ' (' + tok.name + ')' : ''} took -${dmg} HP`,
+          shouldBroadcast ? () => {
+            if (prof) { prof.hp = Math.min(prof.maxHp, prof.hp + dmg); renderPlayerSheet(); }
+            sendRoomMessage({ type: 'GM_CUE', targetSlot: slot, cue: 'heal' });
+            renderQuickPartyStrip();
+            if (state.mode === 'gmpanel') renderGMPanel();
+          } : null
+        );
+        renderQuickPartyStrip();
         if (shouldBroadcast) {
           sendRoomMessage({ type: 'HIT_EVENT', slot, dmg });
         }
       }
 
-      // GM Keyboard Chord: Press 'H' then '1'-'9' to deal damage flash + vibrate!
+      // GM Keyboard Chord: Press 'H' then '1'-'9' (with visible HIT ARMED banner + Escape to cancel or close modals)
       let hitChordArmedUntil = 0;
+      let hitBannerTimer = null;
+      function disarmHitChord() {
+        hitChordArmedUntil = 0;
+        const b = document.getElementById('hit-armed-banner');
+        if (b) b.classList.add('hidden');
+        if (hitBannerTimer) { clearTimeout(hitBannerTimer); hitBannerTimer = null; }
+      }
       window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          disarmHitChord();
+          ['setup-modal', 'qr-modal', 'print-trackers-modal'].forEach((id) => {
+            const m = document.getElementById(id);
+            if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+          });
+          return;
+        }
         const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
         if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
         const k = e.key.toLowerCase();
         if (k === 'h') {
-          hitChordArmedUntil = performance.now() + 1800;
-          showToast('HIT ARMED: Press 1–9 to damage that mini');
+          hitChordArmedUntil = performance.now() + 2600;
+          const b = document.getElementById('hit-armed-banner');
+          if (b) b.classList.remove('hidden');
+          if (hitBannerTimer) clearTimeout(hitBannerTimer);
+          hitBannerTimer = setTimeout(disarmHitChord, 2600);
           return;
         }
         if (hitChordArmedUntil > performance.now() && /^[1-9]$/.test(k)) {
-          hitChordArmedUntil = 0;
+          disarmHitChord();
           applyDamageHit(Number(k), 5, true);
         }
       });
@@ -2752,7 +2859,7 @@
         for (const slot of [1, 2, 3, 4]) {
           const p = PLAYER_PROFILES[slot];
           const url = `${base}#room=${encodeURIComponent(roomCode)}&player=${slot}`;
-          let qrHtml = '<div class="text-[10px] text-slate-400 p-4">QR ready</div>';
+          let qrHtml = '<div class="text-xs text-slate-400 p-4">QR ready</div>';
           if (typeof qrcode !== 'undefined') {
             try {
               const qr = qrcode(0, 'M');
@@ -2766,7 +2873,7 @@
           card.innerHTML = `
             <div class="text-xs font-bold text-white">#${slot} ${p.name}</div>
             <div class="w-28 h-28 bg-white p-1.5 rounded-lg flex items-center justify-center">${qrHtml}</div>
-            <button data-preview-slot="${slot}" class="qr-preview-btn w-full py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-cyan-300 cursor-pointer">Open Player #${slot}</button>
+            <button data-preview-slot="${slot}" class="qr-preview-btn w-full py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-cyan-300 cursor-pointer">Open Player #${slot}</button>
           `;
           grid.appendChild(card);
         }
@@ -3032,13 +3139,13 @@
                 <span class="w-6 h-6 rounded-full text-slate-950 font-mono font-bold text-xs flex items-center justify-center" style="background:${p.color}">${slot}</span>
                 <div>
                   <div class="text-sm font-bold text-white leading-tight">${p.name}</div>
-                  <div class="text-[10px] text-slate-400">${isOnline ? ((conn.subMode === 'pov' ? 'Gyro POV' : 'Sheet') + (conn.isIOS ? ' · iPhone' : ' · Mobile')) : 'Waiting for QR'}</div>
+                  <div class="text-xs text-slate-400">${isOnline ? ((conn.subMode === 'pov' ? 'Gyro POV' : 'Sheet') + (conn.isIOS ? ' · iPhone' : ' · Mobile')) : 'Waiting for QR'}</div>
                 </div>
               </div>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full ${isOnline ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-slate-800 text-slate-400'}">${isOnline ? 'ONLINE' : 'OFFLINE'}</span>
+              <span class="text-xs font-mono px-2 py-0.5 rounded-full ${isOnline ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-slate-800 text-slate-400'}">${isOnline ? 'ONLINE' : 'OFFLINE'}</span>
             </div>
             <div>
-              <div class="flex justify-between text-[11px] font-mono mb-1">
+              <div class="flex justify-between text-xs font-mono mb-1">
                 <span class="text-slate-400">HP</span>
                 <span class="${pct <= 35 ? 'text-rose-300' : 'text-emerald-300'}">${p.hp}/${p.maxHp}</span>
               </div>
@@ -3047,12 +3154,12 @@
               </div>
             </div>
             <div class="grid grid-cols-2 gap-1.5">
-              <button data-gm-slot="${slot}" data-gm-cue="hit" class="gm-act-btn py-1.5 px-2 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-500/40 text-[11px] font-semibold cursor-pointer">Hit (H+${slot})</button>
-              <button data-gm-slot="${slot}" data-gm-cue="vibrate" class="gm-act-btn py-1.5 px-2 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-500/40 text-[11px] font-semibold cursor-pointer">Vibrate</button>
-              <button data-gm-slot="${slot}" data-gm-cue="whisper" class="gm-act-btn py-1.5 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 text-[11px] font-medium cursor-pointer">Whisper</button>
-              <button data-gm-slot="${slot}" data-gm-cue="heartbeat" class="gm-act-btn py-1.5 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-medium cursor-pointer">Heartbeat</button>
+              <button data-gm-slot="${slot}" data-gm-cue="hit" class="gm-act-btn py-1.5 px-2 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-500/40 text-xs font-semibold cursor-pointer">Hit (H+${slot})</button>
+              <button data-gm-slot="${slot}" data-gm-cue="vibrate" class="gm-act-btn py-1.5 px-2 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-500/40 text-xs font-semibold cursor-pointer">Vibrate</button>
+              <button data-gm-slot="${slot}" data-gm-cue="whisper" class="gm-act-btn py-1.5 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 text-xs font-medium cursor-pointer">Whisper</button>
+              <button data-gm-slot="${slot}" data-gm-cue="heartbeat" class="gm-act-btn py-1.5 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium cursor-pointer">Heartbeat</button>
             </div>
-            <button data-gm-slot="${slot}" data-gm-cue="heal" class="gm-act-btn w-full py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-[11px] font-medium cursor-pointer">+5 Heal Chime</button>
+            <button data-gm-slot="${slot}" data-gm-cue="heal" class="gm-act-btn w-full py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-xs font-medium cursor-pointer">+5 Heal Chime</button>
           `;
           grid.appendChild(card);
         }
@@ -3091,7 +3198,84 @@
       loadDefaultCarriagePhase();
       rebuild3DScene();
       updateUIControls();
+      // Compact Live Party & Quick-Cue Strip inside GM Split (no tab-switching needed!)
+      function renderQuickPartyStrip() {
+        const strip = document.getElementById('gm-quick-party');
+        if (!strip) return;
+        const now = performance.now();
+        strip.innerHTML = '';
+        for (const slot of [1, 2, 3, 4]) {
+          const p = PLAYER_PROFILES[slot];
+          const conn = connectedPlayers[slot];
+          const online = conn && (now - conn.lastSeen < 15000);
+          const btn = document.createElement('button');
+          btn.className = 'flex items-center gap-1.5 px-2 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs cursor-pointer';
+          btn.title = `Click to Hit #${slot} ${p.name} (-5 HP + Flash)`;
+          btn.innerHTML = `<span class="w-2 h-2 rounded-full ${online ? 'bg-emerald-400' : 'bg-slate-600'}"></span><span class="font-mono font-bold text-white">#${slot}</span><span class="text-slate-300">${p.name}</span><span class="font-mono text-amber-300">${p.hp}</span>`;
+          btn.addEventListener('click', () => applyDamageHit(slot, 5, true));
+          strip.appendChild(btn);
+        }
+      }
+
+      // Clean Kiosk Mode: hide GM top bar when opened directly as #player=N, #projector, or #tracker
+      let kioskLocked = Boolean(initParams.player || initParams.mode === 'projector' || initParams.mode === 'tracker');
+      function applyKioskChrome() {
+        const topBar = document.getElementById('top-bar');
+        const exitBtn = document.getElementById('btn-exit-kiosk');
+        if (kioskLocked) {
+          topBar.classList.add('hidden');
+          exitBtn.classList.remove('hidden');
+        } else {
+          topBar.classList.remove('hidden');
+          exitBtn.classList.add('hidden');
+        }
+      }
+      document.getElementById('btn-exit-kiosk').addEventListener('click', () => {
+        kioskLocked = false;
+        applyKioskChrome();
+      });
+
+      // Projector idle auto-hide subbar so zero chrome bleeds onto the tabletop
+      let projIdleTimer = null;
+      function bumpProjectorChrome() {
+        const sb = document.getElementById('projector-subbar');
+        if (!sb) return;
+        sb.classList.remove('opacity-0', 'pointer-events-none');
+        if (projIdleTimer) clearTimeout(projIdleTimer);
+        if (state.mode === 'projector') {
+          projIdleTimer = setTimeout(() => {
+            if (state.mode === 'projector') sb.classList.add('opacity-0', 'pointer-events-none');
+          }, 3000);
+        }
+      }
+      window.addEventListener('pointermove', bumpProjectorChrome, { passive: true });
+
+      // New Room button inside QR modal
+      document.getElementById('btn-new-room').addEventListener('click', () => {
+        roomCode = 'TL-' + Math.floor(1000 + Math.random() * 9000);
+        saveStoredRoom(roomCode);
+        if (p2pPeer) { try { p2pPeer.destroy(); } catch (_) {} p2pPeer = null; }
+        p2pConns.clear();
+        initP2PRoom();
+        renderQRCodes();
+        showToast(`Created fresh session room ${roomCode}`);
+      });
+
+      // Sync persisted Keystone sliders on startup
+      document.getElementById('sl-proj-scale').value = String(state.projScale);
+      document.getElementById('sl-proj-tilt').value = String(state.projTilt);
+      document.getElementById('sl-proj-rot').value = String(state.projRot);
+      document.getElementById('val-scale').textContent = `${state.projScale}%`;
+      document.getElementById('val-tilt').textContent = `${state.projTilt}°`;
+      document.getElementById('val-rot').textContent = `${state.projRot}°`;
+      document.getElementById('chk-corners').checked = state.showCorners;
+      applyProjectorTransform();
+
+      renderQuickPartyStrip();
+      setInterval(renderQuickPartyStrip, 2500);
+      applyKioskChrome();
       setMode(state.mode);
+      if (['player', 'tracker', 'projector', 'window'].includes(state.mode)) ensureWakeLock();
       initP2PRoom();
       setTimeout(resize3D, 50);
     })();
