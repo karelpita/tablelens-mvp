@@ -65,6 +65,17 @@
     .animate-dmg-flash {
       animation: dmgFlash 0.65s ease-out forwards;
     }
+    @keyframes screenShake {
+      0%, 100% { transform: translate(0, 0); }
+      15% { transform: translate(-10px, 6px); }
+      30% { transform: translate(10px, -6px); }
+      45% { transform: translate(-8px, -5px); }
+      60% { transform: translate(8px, 5px); }
+      75% { transform: translate(-5px, 3px); }
+    }
+    .animate-screen-shake {
+      animation: screenShake 0.45s cubic-bezier(.36,.07,.19,.97) both;
+    }
     #print-sheet-only { display: none; }
     @media print {
       @page { size: A4 portrait; margin: 0; }
@@ -98,7 +109,7 @@
       <button data-mode="window" class="mode-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition cursor-pointer">Magic Window</button>
       <button data-mode="tracker" class="mode-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition cursor-pointer">Cam Tracker</button>
       <button data-mode="player" class="mode-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition cursor-pointer">Player View</button>
-      <button data-mode="gmpanel" class="mode-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition cursor-pointer">GM Panel</button>
+      <button id="btn-tab-gmpanel" data-mode="gmpanel" class="mode-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition cursor-pointer">GM Panel</button>
     </div>
 
     <!-- Right Utilities -->
@@ -352,6 +363,9 @@
       <!-- Character Sheet Sub-View -->
       <div id="pl-sheet-view" class="flex-1 overflow-y-auto custom-scroll p-4 sm:p-6 flex justify-center">
         <div class="w-full max-w-md space-y-4">
+          <div id="ios-vibe-notice" class="hidden rounded-xl bg-amber-500/10 border border-amber-500/30 px-3 py-2 text-[11px] text-amber-200 leading-snug">
+            <strong>iPhone note:</strong> iOS Safari blocks <code>navigator.vibrate()</code> on web pages. Tap <strong>Enable iOS Gyro &amp; Sound</strong> above to unlock full-screen shake + sub-bass audio thumps for GM hits and nudges.
+          </div>
           <div class="glass rounded-2xl p-4 space-y-3 border border-slate-700/70">
             <div class="flex items-center justify-between">
               <div>
@@ -787,7 +801,19 @@
       let syncChannel = null;
       let p2pPeer = null;
       const p2pConns = new Map(); // peerId -> DataConnection
+      const connectedPlayers = {}; // slot (Number) -> { lastSeen, subMode, peerId, isIOS }
       let hostConn = null;
+      const isIOSDevice = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+      function updateGMTabCount() {
+        const now = performance.now();
+        let online = 0;
+        for (const s of [1, 2, 3, 4]) {
+          if (connectedPlayers[s] && (now - connectedPlayers[s].lastSeen < 15000)) online++;
+        }
+        const btn = document.getElementById('btn-tab-gmpanel');
+        if (btn) btn.textContent = online > 0 ? `GM Panel (${online})` : 'GM Panel';
+      }
 
       function updateP2PBadge(text, colorClass) {
         const codeEl = document.getElementById('p2p-room-code');
@@ -812,9 +838,24 @@
           applyDamageHit(msg.slot, msg.dmg || 5, false);
           return;
         }
+        if (msg.type === 'REQUEST_PING') {
+          if (state.mode === 'player') {
+            sendRoomMessage({ type: 'PLAYER_PING', slot: Number(state.playerSlot), subMode: state.playerSubMode, isIOS: isIOSDevice });
+          }
+          return;
+        }
         if (msg.type === 'PLAYER_PING') {
-          connectedPlayers[msg.slot] = { lastSeen: performance.now(), subMode: msg.subMode || 'sheet' };
-          if (state.mode === 'gmpanel') renderGMPanel();
+          const sl = Number(msg.slot);
+          if (sl >= 1 && sl <= 9) {
+            connectedPlayers[sl] = {
+              lastSeen: performance.now(),
+              subMode: msg.subMode || 'sheet',
+              peerId: fromPeerId || null,
+              isIOS: Boolean(msg.isIOS)
+            };
+            updateGMTabCount();
+            renderGMPanel();
+          }
           return;
         }
         if (msg.type === 'GM_CUE') {
@@ -867,7 +908,7 @@
               conn.on('open', () => {
                 p2pConns.set(conn.peer, conn);
                 updateP2PBadge(`(${p2pConns.size} mobile device${p2pConns.size === 1 ? '' : 's'} connected)`, 'bg-emerald-400');
-                // Push current battlemap & tokens immediately to newly joined mobile!
+                // Push current battlemap & ask mobile to identify its player slot immediately!
                 conn.send({
                   type: 'SYNC_STATE',
                   payload: {
@@ -880,10 +921,18 @@
                     phaseIdx: state.phaseIdx
                   }
                 });
+                conn.send({ type: 'REQUEST_PING' });
               });
               conn.on('data', (data) => handleRoomMessage(data, conn.peer));
               conn.on('close', () => {
                 p2pConns.delete(conn.peer);
+                for (const s of Object.keys(connectedPlayers)) {
+                  if (connectedPlayers[s] && connectedPlayers[s].peerId === conn.peer) {
+                    delete connectedPlayers[s];
+                  }
+                }
+                updateGMTabCount();
+                renderGMPanel();
                 updateP2PBadge(p2pConns.size > 0 ? `(${p2pConns.size} connected)` : '(Live P2P Host — Ready)', 'bg-emerald-400');
               });
             });
@@ -898,7 +947,7 @@
               hostConn.on('open', () => {
                 updateP2PBadge(`(Connected to GM ${roomCode})`, 'bg-emerald-400');
                 showToast(`Connected live to GM session ${roomCode}!`);
-                sendRoomMessage({ type: 'PLAYER_PING', slot: state.playerSlot, subMode: state.playerSubMode });
+                sendRoomMessage({ type: 'PLAYER_PING', slot: Number(state.playerSlot), subMode: state.playerSubMode, isIOS: isIOSDevice });
               });
               hostConn.on('data', (data) => handleRoomMessage(data, null));
               hostConn.on('close', () => {
@@ -2631,14 +2680,10 @@
           prof.hp = Math.max(0, prof.hp - dmg);
           if (state.playerSlot === slot) renderPlayerSheet();
         }
-        // Flash red + vibrate on Player screen (or when testing in Player View)
+        // Flash red + screen shake + sound thump + vibrate on Player screen
         if (state.mode === 'player' && state.playerSlot === slot) {
-          const ov = document.getElementById('damage-flash-overlay');
-          document.getElementById('damage-flash-sub').textContent = `-${dmg} HP (${prof ? prof.name : 'Mini #' + slot})`;
-          ov.classList.remove('hidden', 'animate-dmg-flash');
-          void ov.offsetWidth;
-          ov.classList.add('animate-dmg-flash');
-          setTimeout(() => ov.classList.add('hidden'), 680);
+          triggerPlayerShakeAndFlash(`-${dmg} HP (${prof ? prof.name : 'Mini #' + slot})`, 'bg-rose-600/80', 'DAMAGE TAKEN!');
+          playCueSound('hit');
           if (navigator.vibrate) {
             try { navigator.vibrate([180, 70, 220]); } catch (_) {}
           }
@@ -2769,13 +2814,15 @@
           showToast(link);
         }
       });
-      initP2PRoom();
+      if (isIOSDevice) {
+        const notice = document.getElementById('ios-vibe-notice');
+        if (notice) notice.classList.remove('hidden');
+      }
       autoLoadMinisFromRepo(true);
       // =========================================================================
       // 6. WEB AUDIO SFX SYNTH + LIVE CONNECTED PLAYERS + GM DIRECTOR PANEL
       // =========================================================================
       let audioCtx = null;
-      const connectedPlayers = {}; // slot -> { lastSeen, subMode }
 
       function ensureAudioCtx() {
         if (!audioCtx) {
@@ -2879,12 +2926,47 @@
         jolt: [220, 50, 150]
       };
 
+      function triggerPlayerShakeAndFlash(subText, bgClass, titleText) {
+        const ws = document.getElementById('workspace');
+        if (ws) {
+          ws.classList.remove('animate-screen-shake');
+          void ws.offsetWidth;
+          ws.classList.add('animate-screen-shake');
+          setTimeout(() => ws.classList.remove('animate-screen-shake'), 480);
+        }
+        const ov = document.getElementById('damage-flash-overlay');
+        if (ov) {
+          ov.className = `fixed inset-0 z-50 pointer-events-none flex items-center justify-center ${bgClass}`;
+          const titleEl = ov.querySelector('div > div:first-child');
+          if (titleEl) titleEl.textContent = titleText;
+          document.getElementById('damage-flash-sub').textContent = subText;
+          void ov.offsetWidth;
+          ov.classList.add('animate-dmg-flash');
+          setTimeout(() => ov.classList.add('hidden'), 680);
+        }
+      }
+
       function handleIncomingGMCue(targetSlot, cue) {
-        const isForMe = (targetSlot === 'all') || (state.mode === 'player' && state.playerSlot === targetSlot);
+        const isForMe = (targetSlot === 'all') || (state.mode === 'player' && state.playerSlot === Number(targetSlot));
         if (!isForMe) return;
         playCueSound(cue);
         if (navigator.vibrate && VIBRATE_PATTERNS[cue]) {
           try { navigator.vibrate(VIBRATE_PATTERNS[cue]); } catch (_) {}
+        }
+        if (state.mode === 'player') {
+          const flashMap = {
+            vibrate: ['GM NUDGE!', 'bg-amber-500/65', 'Pay attention to the table'],
+            jolt: ['CARRIAGE JOLT!', 'bg-amber-600/75', 'Hold on!'],
+            thunder: ['THUNDERCLAP!', 'bg-slate-200/70', 'Lightning splits the sky'],
+            clash: ['AMBUSH!', 'bg-rose-600/70', 'Steel clashes nearby'],
+            heartbeat: ['PULSE RACING…', 'bg-rose-900/70', 'Something approaches'],
+            whisper: ['WHISPER…', 'bg-cyan-700/65', 'A voice echoes beside you'],
+            magic: ['ARCANE SURGE', 'bg-cyan-500/60', 'Magic shimmers around you'],
+            heal: ['HEALED!', 'bg-emerald-500/65', '+5 HP Restored']
+          };
+          if (flashMap[cue]) {
+            triggerPlayerShakeAndFlash(flashMap[cue][2], flashMap[cue][1], flashMap[cue][0]);
+          }
         }
         if (cue === 'heal' && targetSlot !== 'all') {
           const p = PLAYER_PROFILES[targetSlot];
@@ -2940,7 +3022,7 @@
         for (const slot of [1, 2, 3, 4]) {
           const p = PLAYER_PROFILES[slot];
           const conn = connectedPlayers[slot];
-          const isOnline = conn && (now - conn.lastSeen < 5500);
+          const isOnline = conn && (now - conn.lastSeen < 15000);
           const pct = Math.max(0, Math.min(100, (p.hp / p.maxHp) * 100));
           const card = document.createElement('div');
           card.className = 'glass rounded-2xl p-3.5 space-y-3 border border-slate-800';
@@ -2950,7 +3032,7 @@
                 <span class="w-6 h-6 rounded-full text-slate-950 font-mono font-bold text-xs flex items-center justify-center" style="background:${p.color}">${slot}</span>
                 <div>
                   <div class="text-sm font-bold text-white leading-tight">${p.name}</div>
-                  <div class="text-[10px] text-slate-400">${isOnline ? (conn.subMode === 'pov' ? 'In Gyro POV' : 'On Sheet') : 'Waiting for QR'}</div>
+                  <div class="text-[10px] text-slate-400">${isOnline ? ((conn.subMode === 'pov' ? 'Gyro POV' : 'Sheet') + (conn.isIOS ? ' · iPhone' : ' · Mobile')) : 'Waiting for QR'}</div>
                 </div>
               </div>
               <span class="text-[10px] font-mono px-2 py-0.5 rounded-full ${isOnline ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-slate-800 text-slate-400'}">${isOnline ? 'ONLINE' : 'OFFLINE'}</span>
@@ -2997,7 +3079,7 @@
       // Player presence heartbeat every 2 seconds while in Player View
       setInterval(() => {
         if (state.mode === 'player') {
-          sendRoomMessage({ type: 'PLAYER_PING', slot: state.playerSlot, subMode: state.playerSubMode });
+          sendRoomMessage({ type: 'PLAYER_PING', slot: Number(state.playerSlot), subMode: state.playerSubMode, isIOS: isIOSDevice });
         } else if (state.mode === 'gmpanel') {
           renderGMPanel();
         }
@@ -3010,6 +3092,7 @@
       rebuild3DScene();
       updateUIControls();
       setMode(state.mode);
+      initP2PRoom();
       setTimeout(resize3D, 50);
     })();
   </script>
