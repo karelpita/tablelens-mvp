@@ -11,6 +11,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -207,8 +208,8 @@
               <option value="flat">Flat Map</option>
             </select>
             <select id="depth-cue-select" class="bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-[11px] text-slate-200 cursor-pointer" title="Choose how pixel tones map to 3D height">
-              <option value="auto" selected>Auto (Map)</option>
-              <option value="edges">Edge / Detail</option>
+              <option value="edges" selected>Edge / Detail</option>
+              <option value="auto">Auto (Map)</option>
               <option value="dark">Dark = Tall</option>
               <option value="bright">Bright = Tall</option>
             </select>
@@ -497,6 +498,15 @@
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900/80 border border-slate-800 rounded-xl px-3 py-2 text-xs">
+        <div class="flex items-center gap-2">
+          <span id="p2p-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+          <span class="text-slate-300">Session Room:</span>
+          <span id="p2p-room-code" class="font-mono font-bold text-amber-300">TL-0000</span>
+          <span id="p2p-status-text" class="text-[11px] text-slate-400">(Initializing P2P…)</span>
+        </div>
+        <button id="btn-copy-tracker-link" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 cursor-pointer">Copy iPhone Tracker Link</button>
+      </div>
       <div class="flex items-center gap-2 text-xs">
         <label for="qr-base-url" class="text-slate-400 whitespace-nowrap">Hosted URL:</label>
         <input id="qr-base-url" type="text" class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 font-mono text-xs text-cyan-300" />
@@ -515,12 +525,17 @@
     <div class="flex items-center gap-1.5 shrink-0">
       <div class="flex items-center gap-1 bg-slate-900 border border-slate-700 rounded-lg px-1.5 py-0.5">
         <select id="stl-target-select" class="bg-transparent text-[11px] font-medium text-cyan-300 focus:outline-none cursor-pointer">
-          <option value="b1" class="bg-slate-900">Boss Mesh</option>
-          <option value="h1" class="bg-slate-900">Kael Mesh</option>
-          <option value="h2" class="bg-slate-900">Lyra Mesh</option>
+          <option value="b1" class="bg-slate-900">boss_9_swamp.stl</option>
+          <option value="h1" class="bg-slate-900">hero_1_kael.stl</option>
+          <option value="h2" class="bg-slate-900">hero_2_lyra.stl</option>
+          <option value="h3" class="bg-slate-900">hero_3_bramble.stl</option>
+          <option value="h4" class="bg-slate-900">hero_4_veyra.stl</option>
+          <option value="p1" class="bg-slate-900">prop_torch.stl</option>
+          <option value="p2" class="bg-slate-900">prop_chest.stl</option>
         </select>
         <input id="stl-file-input" type="file" accept=".stl" class="hidden" />
-        <button id="btn-load-stl" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 border border-cyan-500/40 whitespace-nowrap cursor-pointer" title="Replace selected token with a custom .STL file">Load .STL</button>
+        <button id="btn-load-stl" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 border border-cyan-500/40 whitespace-nowrap cursor-pointer" title="Replace selected token with a local .STL file">Load .STL</button>
+        <button id="btn-fetch-minis" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-500/40 whitespace-nowrap cursor-pointer" title="Auto-fetch ./minis/*.stl from your GitHub Pages repo">Sync minis/</button>
         <button id="btn-clear-stl" class="text-[11px] px-1.5 py-0.5 rounded hover:bg-slate-800 text-slate-400 hover:text-white whitespace-nowrap cursor-pointer" title="Restore default primitive shapes">Reset STL</button>
       </div>
       <button id="btn-boss-fly" class="text-xs px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 whitespace-nowrap cursor-pointer">Boss Altitude: 15 ft</button>
@@ -616,8 +631,9 @@
           <p>Open this file in <strong>two browser tabs</strong> on your laptop: drag Tab 1 onto your projector display in <strong>Projector Mode</strong> (hit Fullscreen), and keep Tab 2 on your laptop in <strong>GM Split</strong>. They sync automatically via <code>BroadcastChannel</code> with zero server.</p>
         </div>
         <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-3 space-y-1.5">
-          <p class="font-semibold text-emerald-300">3. Spare Android Phones as Magic Windows</p>
-          <p>Serve this HTML file over HTTPS (e.g. Tailscale Serve on your ThinkCentre or Caddy on your VPS) and open <code>#window</code> on 1–2 spare Android phones. Toggle <strong>Gyro: ON</strong> to pan by tilting the phone, or tap <strong>Detect Magic</strong> on one phone to turn it into an Arcane Scrying Lens.</p>
+          <p class="font-semibold text-emerald-300">3. Auto-Load STLs from GitHub <code>minis/</code> Folder</p>
+          <p>Place a <code>minis/</code> folder alongside <code>index.html</code> in your GitHub repo using these exact filenames to auto-load on startup:</p>
+          <code class="block font-mono text-[10px] text-cyan-300 bg-slate-950 p-2 rounded-lg leading-relaxed">minis/hero_1_kael.stl · minis/hero_2_lyra.stl · minis/hero_3_bramble.stl · minis/hero_4_veyra.stl · minis/boss_9_swamp.stl · minis/prop_torch.stl · minis/prop_chest.stl</code>
         </div>
       </div>
     </div>
@@ -733,7 +749,7 @@
                 depthMode: 'objects',  // 'objects' (flat terrain + large 3D) | 'relief' | 'flat'
         playerSlot: 1,
         playerSubMode: 'sheet', // 'sheet' | 'pov' 
-        depthCue: 'auto',      // 'auto' | 'edges' | 'dark' | 'bright'
+        depthCue: 'edges',     // 'edges' | 'auto' | 'dark' | 'bright'
         depthHeight: 1.6,
         fogEnabled: true,
         torchRadius: 3.0, // grid squares
@@ -749,59 +765,175 @@
         pings: []
       };
 
-      // BroadcastChannel for zero-server multi-tab Laptop + Projector sync!
+      // Unified Room Sync: BroadcastChannel (same device) + PeerJS WebRTC P2P (mobile phones over internet!)
+      function parseHashParams() {
+        const raw = (window.location.hash || '').replace(/^#/, '');
+        const params = {};
+        if (!raw) return params;
+        if (!raw.includes('=') && !raw.includes('&')) {
+          params.mode = raw.toLowerCase();
+          return params;
+        }
+        raw.split('&').forEach((part) => {
+          const [k, v] = part.split('=');
+          if (k) params[k.toLowerCase()] = decodeURIComponent(v || '');
+        });
+        return params;
+      }
+
+      const initParams = parseHashParams();
+      const isJoiningRoom = Boolean(initParams.room);
+      let roomCode = (initParams.room || ('TL-' + Math.floor(1000 + Math.random() * 9000))).toUpperCase();
       let syncChannel = null;
+      let p2pPeer = null;
+      const p2pConns = new Map(); // peerId -> DataConnection
+      let hostConn = null;
+
+      function updateP2PBadge(text, colorClass) {
+        const codeEl = document.getElementById('p2p-room-code');
+        const stEl = document.getElementById('p2p-status-text');
+        const dotEl = document.getElementById('p2p-dot');
+        if (codeEl) codeEl.textContent = roomCode;
+        if (stEl) stEl.textContent = text;
+        if (dotEl) dotEl.className = `w-2.5 h-2.5 rounded-full ${colorClass}`;
+      }
+
+      function handleRoomMessage(msg, fromPeerId) {
+        if (!msg || !msg.type) return;
+        // If we are the GM host, relay incoming messages (e.g. from iPhone tracker) to other connected peers
+        if (!isJoiningRoom && fromPeerId) {
+          p2pConns.forEach((c, pid) => {
+            if (pid !== fromPeerId && c.open) {
+              try { c.send(msg); } catch (_) {}
+            }
+          });
+        }
+        if (msg.type === 'HIT_EVENT') {
+          applyDamageHit(msg.slot, msg.dmg || 5, false);
+          return;
+        }
+        if (msg.type === 'PLAYER_PING') {
+          connectedPlayers[msg.slot] = { lastSeen: performance.now(), subMode: msg.subMode || 'sheet' };
+          if (state.mode === 'gmpanel') renderGMPanel();
+          return;
+        }
+        if (msg.type === 'GM_CUE') {
+          handleIncomingGMCue(msg.targetSlot, msg.cue);
+          return;
+        }
+        if (msg.type === 'SYNC_STATE' && msg.payload) {
+          const d = msg.payload;
+          state.sceneKey = d.sceneKey;
+          state.tokens = d.tokens;
+          state.fogEnabled = d.fogEnabled;
+          state.torchRadius = d.torchRadius;
+          state.bossTelegraph = d.bossTelegraph;
+          state.bossAltitude = d.bossAltitude;
+          if (typeof d.phaseIdx === 'number') state.phaseIdx = d.phaseIdx;
+          document.getElementById('scene-select').value = state.sceneKey;
+          applyActivePhaseTexture();
+          rebuild3DScene();
+          updateUIControls();
+        }
+      }
+
+      function sendRoomMessage(msg) {
+        if (syncChannel) {
+          try { syncChannel.postMessage(msg); } catch (_) {}
+        }
+        if (!isJoiningRoom) {
+          p2pConns.forEach((c) => {
+            if (c.open) { try { c.send(msg); } catch (_) {} }
+          });
+        } else if (hostConn && hostConn.open) {
+          try { hostConn.send(msg); } catch (_) {}
+        }
+      }
+
+      function initP2PRoom() {
+        if (typeof Peer === 'undefined') {
+          updateP2PBadge('(Local tab sync only)', 'bg-slate-500');
+          return;
+        }
+        try {
+          const hostPeerId = 'tablelens-' + roomCode.toLowerCase().replace(/[^a-z0-9]/g, '');
+          if (!isJoiningRoom) {
+            // GM acts as WebRTC Room Host
+            p2pPeer = new Peer(hostPeerId);
+            p2pPeer.on('open', () => {
+              updateP2PBadge('(Live P2P Host — Scan QR to join)', 'bg-emerald-400');
+            });
+            p2pPeer.on('connection', (conn) => {
+              conn.on('open', () => {
+                p2pConns.set(conn.peer, conn);
+                updateP2PBadge(`(${p2pConns.size} mobile device${p2pConns.size === 1 ? '' : 's'} connected)`, 'bg-emerald-400');
+                // Push current battlemap & tokens immediately to newly joined mobile!
+                conn.send({
+                  type: 'SYNC_STATE',
+                  payload: {
+                    sceneKey: state.sceneKey,
+                    tokens: state.tokens,
+                    fogEnabled: state.fogEnabled,
+                    torchRadius: state.torchRadius,
+                    bossTelegraph: state.bossTelegraph,
+                    bossAltitude: state.bossAltitude,
+                    phaseIdx: state.phaseIdx
+                  }
+                });
+              });
+              conn.on('data', (data) => handleRoomMessage(data, conn.peer));
+              conn.on('close', () => {
+                p2pConns.delete(conn.peer);
+                updateP2PBadge(p2pConns.size > 0 ? `(${p2pConns.size} connected)` : '(Live P2P Host — Ready)', 'bg-emerald-400');
+              });
+            });
+            p2pPeer.on('error', () => {
+              updateP2PBadge('(P2P Offline — Local sync active)', 'bg-amber-400');
+            });
+          } else {
+            // Mobile Player / Tracker joins the GM Host Room
+            p2pPeer = new Peer();
+            p2pPeer.on('open', () => {
+              hostConn = p2pPeer.connect(hostPeerId, { reliable: true });
+              hostConn.on('open', () => {
+                updateP2PBadge(`(Connected to GM ${roomCode})`, 'bg-emerald-400');
+                showToast(`Connected live to GM session ${roomCode}!`);
+                sendRoomMessage({ type: 'PLAYER_PING', slot: state.playerSlot, subMode: state.playerSubMode });
+              });
+              hostConn.on('data', (data) => handleRoomMessage(data, null));
+              hostConn.on('close', () => {
+                updateP2PBadge('(Disconnected from GM)', 'bg-rose-400');
+              });
+            });
+            p2pPeer.on('error', () => {
+              updateP2PBadge('(Could not reach GM host)', 'bg-rose-400');
+            });
+          }
+        } catch (_) {
+          updateP2PBadge('(Local sync mode)', 'bg-slate-500');
+        }
+      }
+
       try {
         if (typeof BroadcastChannel !== 'undefined') {
-          syncChannel = new BroadcastChannel('tablelens_mvp_sync');
-          syncChannel.onmessage = (ev) => {
-            if (!ev.data) return;
-            if (ev.data.type === 'HIT_EVENT') {
-              applyDamageHit(ev.data.slot, ev.data.dmg || 5, false);
-              return;
-            }
-            if (ev.data.type === 'PLAYER_PING') {
-              connectedPlayers[ev.data.slot] = { lastSeen: performance.now(), subMode: ev.data.subMode || 'sheet' };
-              if (state.mode === 'gmpanel') renderGMPanel();
-              return;
-            }
-            if (ev.data.type === 'GM_CUE') {
-              handleIncomingGMCue(ev.data.targetSlot, ev.data.cue);
-              return;
-            }
-            if (ev.data.type !== 'SYNC_STATE') return;
-            const d = ev.data.payload;
-            state.sceneKey = d.sceneKey;
-            state.tokens = d.tokens;
-            state.fogEnabled = d.fogEnabled;
-            state.torchRadius = d.torchRadius;
-            state.bossTelegraph = d.bossTelegraph;
-            state.bossAltitude = d.bossAltitude;
-            if (typeof d.phaseIdx === 'number') state.phaseIdx = d.phaseIdx;
-            document.getElementById('scene-select').value = state.sceneKey;
-            applyActivePhaseTexture();
-            rebuild3DScene();
-            updateUIControls();
-          };
+          syncChannel = new BroadcastChannel('tablelens_mvp_sync_' + roomCode);
+          syncChannel.onmessage = (ev) => handleRoomMessage(ev.data, null);
         }
       } catch (_) {}
 
       function broadcastState() {
-        if (!syncChannel) return;
-        try {
-          syncChannel.postMessage({
-            type: 'SYNC_STATE',
-            payload: {
-              sceneKey: state.sceneKey,
-              tokens: state.tokens,
-              fogEnabled: state.fogEnabled,
-              torchRadius: state.torchRadius,
-              bossTelegraph: state.bossTelegraph,
-              bossAltitude: state.bossAltitude,
-              phaseIdx: state.phaseIdx
-            }
-          });
-        } catch (_) {}
+        sendRoomMessage({
+          type: 'SYNC_STATE',
+          payload: {
+            sceneKey: state.sceneKey,
+            tokens: state.tokens,
+            fogEnabled: state.fogEnabled,
+            torchRadius: state.torchRadius,
+            bossTelegraph: state.bossTelegraph,
+            bossAltitude: state.bossAltitude,
+            phaseIdx: state.phaseIdx
+          }
+        });
       }
 
       // =========================================================================
@@ -1344,7 +1476,42 @@
       const dungeonGroup = new THREE.Group();
       const arcaneGroup = new THREE.Group();
       const tokenMeshes = {};
-      const customTokenGeos = { h1: null, h2: null, b1: null };
+      const customTokenGeos = { h1: null, h2: null, h3: null, h4: null, b1: null, p1: null, p2: null };
+      const MINI_STL_MAP = {
+        h1: 'minis/hero_1_kael.stl',
+        h2: 'minis/hero_2_lyra.stl',
+        h3: 'minis/hero_3_bramble.stl',
+        h4: 'minis/hero_4_veyra.stl',
+        b1: 'minis/boss_9_swamp.stl',
+        p1: 'minis/prop_torch.stl',
+        p2: 'minis/prop_chest.stl'
+      };
+
+      async function autoLoadMinisFromRepo(silent) {
+        if (window.location.protocol !== 'https:' && window.location.protocol !== 'http:') {
+          if (!silent) showToast('Auto-load ./minis/*.stl works once hosted on GitHub Pages HTTPS');
+          return;
+        }
+        let loadedCount = 0;
+        for (const [id, relPath] of Object.entries(MINI_STL_MAP)) {
+          try {
+            const resp = await fetch(relPath, { cache: 'no-cache' });
+            if (!resp.ok) continue;
+            const buf = await resp.arrayBuffer();
+            if (buf.byteLength < 84) continue;
+            const geo = parseSTL(buf);
+            if (customTokenGeos[id]) customTokenGeos[id].dispose();
+            customTokenGeos[id] = geo;
+            loadedCount++;
+          } catch (_) {}
+        }
+        if (loadedCount > 0) {
+          rebuild3DScene();
+          showToast(`Auto-loaded ${loadedCount} custom STL${loadedCount > 1 ? 's' : ''} from ./minis/`);
+        } else if (!silent) {
+          showToast('No matching STL files found in ./minis/ yet (check Table Setup for filenames)');
+        }
+      }
       const torchLights = [];
       let bossAoeMesh = null;
 
@@ -2477,8 +2644,8 @@
           }
         }
         showToast(`HIT! Mini #${slot}${tok ? ' (' + tok.name + ')' : ''} took -${dmg} HP`);
-        if (shouldBroadcast && syncChannel) {
-          try { syncChannel.postMessage({ type: 'HIT_EVENT', slot, dmg }); } catch (_) {}
+        if (shouldBroadcast) {
+          sendRoomMessage({ type: 'HIT_EVENT', slot, dmg });
         }
       }
 
@@ -2539,7 +2706,7 @@
         grid.innerHTML = '';
         for (const slot of [1, 2, 3, 4]) {
           const p = PLAYER_PROFILES[slot];
-          const url = `${base}#player=${slot}`;
+          const url = `${base}#room=${encodeURIComponent(roomCode)}&player=${slot}`;
           let qrHtml = '<div class="text-[10px] text-slate-400 p-4">QR ready</div>';
           if (typeof qrcode !== 'undefined') {
             try {
@@ -2583,13 +2750,27 @@
       });
       qrBaseInput.addEventListener('input', renderQRCodes);
 
-      // Parse #player=N hash on load
-      const rawHash = (window.location.hash || '').replace('#', '').toLowerCase();
-      if (rawHash.startsWith('player')) {
-        const m = rawHash.match(/player=?([1-9])/);
-        if (m) state.playerSlot = Number(m[1]);
+      // Parse #room=TL-XXXX&player=N or #room=TL-XXXX&mode=tracker on load
+      if (initParams.player) {
+        const sl = Number(initParams.player);
+        if (sl >= 1 && sl <= 9) state.playerSlot = sl;
         state.mode = 'player';
+      } else if (initParams.mode && ['projector', 'window', 'split', 'tracker', 'gmpanel', 'player'].includes(initParams.mode)) {
+        state.mode = initParams.mode;
       }
+
+      document.getElementById('btn-fetch-minis').addEventListener('click', () => autoLoadMinisFromRepo(false));
+      document.getElementById('btn-copy-tracker-link').addEventListener('click', () => {
+        const base = (qrBaseInput.value || window.location.href).split('#')[0];
+        const link = `${base}#room=${encodeURIComponent(roomCode)}&mode=tracker`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(link).then(() => showToast('Copied iPhone Tracker Room link!')).catch(() => showToast(link));
+        } else {
+          showToast(link);
+        }
+      });
+      initP2PRoom();
+      autoLoadMinisFromRepo(true);
       // =========================================================================
       // 6. WEB AUDIO SFX SYNTH + LIVE CONNECTED PLAYERS + GM DIRECTOR PANEL
       // =========================================================================
@@ -2745,9 +2926,7 @@
           const p = PLAYER_PROFILES[targetSlot];
           if (p) { p.hp = Math.min(p.maxHp, p.hp + 5); }
         }
-        if (syncChannel) {
-          try { syncChannel.postMessage({ type: 'GM_CUE', targetSlot, cue }); } catch (_) {}
-        }
+        sendRoomMessage({ type: 'GM_CUE', targetSlot, cue });
         appendGMLog(`Sent "${cue}" -> ${targetSlot === 'all' ? 'ALL PHONES' : 'Player #' + targetSlot}`);
         showToast(`Sent ${cue} to ${targetSlot === 'all' ? 'all phones' : 'Player #' + targetSlot}`);
         if (state.mode === 'gmpanel') renderGMPanel();
@@ -2817,10 +2996,8 @@
 
       // Player presence heartbeat every 2 seconds while in Player View
       setInterval(() => {
-        if (state.mode === 'player' && syncChannel) {
-          try {
-            syncChannel.postMessage({ type: 'PLAYER_PING', slot: state.playerSlot, subMode: state.playerSubMode });
-          } catch (_) {}
+        if (state.mode === 'player') {
+          sendRoomMessage({ type: 'PLAYER_PING', slot: state.playerSlot, subMode: state.playerSubMode });
         } else if (state.mode === 'gmpanel') {
           renderGMPanel();
         }
