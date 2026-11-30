@@ -97,6 +97,7 @@
       <button data-mode="window" class="mode-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition cursor-pointer">Magic Window</button>
       <button data-mode="tracker" class="mode-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition cursor-pointer">Cam Tracker</button>
       <button data-mode="player" class="mode-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition cursor-pointer">Player View</button>
+      <button data-mode="gmpanel" class="mode-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition cursor-pointer">GM Panel</button>
     </div>
 
     <!-- Right Utilities -->
@@ -338,9 +339,12 @@
             </div>
           </div>
         </div>
-        <div class="flex items-center bg-slate-950 p-0.5 rounded-xl border border-slate-700">
-          <button id="btn-pl-sheet" class="px-3 py-1 rounded-lg text-xs font-semibold bg-amber-500 text-slate-950 cursor-pointer">Character Sheet</button>
-          <button id="btn-pl-pov" class="px-3 py-1 rounded-lg text-xs font-semibold text-slate-300 hover:text-white cursor-pointer">Gyro Hero POV</button>
+        <div class="flex items-center gap-2">
+          <button id="btn-pl-unlock" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 cursor-pointer" title="Required once on iPhone Safari to unlock Gyroscope & Sound Cues">Enable iOS Gyro &amp; Sound</button>
+          <div class="flex items-center bg-slate-950 p-0.5 rounded-xl border border-slate-700">
+            <button id="btn-pl-sheet" class="px-3 py-1 rounded-lg text-xs font-semibold bg-amber-500 text-slate-950 cursor-pointer">Character Sheet</button>
+            <button id="btn-pl-pov" class="px-3 py-1 rounded-lg text-xs font-semibold text-slate-300 hover:text-white cursor-pointer">Gyro Hero POV</button>
+          </div>
         </div>
       </div>
 
@@ -406,6 +410,65 @@
             <i data-lucide="compass" class="w-4 h-4"></i>
             Switch to Gyro Hero POV (3D Eye-Level)
           </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GM DIRECTOR PANEL (CONNECTED PLAYERS + DIRECTED SOUNDS & VIBRATIONS) -->
+    <section id="pane-gmpanel" class="hidden flex-1 flex flex-col min-h-0 min-w-0 bg-slate-950 overflow-y-auto custom-scroll p-4 sm:p-6">
+      <div class="max-w-5xl w-full mx-auto space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-white flex items-center gap-2">
+              <i data-lucide="radio" class="w-5 h-5 text-amber-400"></i>
+              GM Live Director Panel
+            </h2>
+            <p class="text-xs text-slate-400 mt-0.5">Monitor checked-in player phones and send private vibrations, sound cues, or damage hits (shortcut: <strong>H + 1–9</strong>).</p>
+          </div>
+          <label class="flex items-center gap-2 text-xs text-slate-300 bg-slate-900 border border-slate-800 rounded-xl px-3 py-1.5 cursor-pointer">
+            <input id="chk-gm-preview-sfx" type="checkbox" checked class="accent-amber-500" />
+            <span>Preview SFX on GM Speaker</span>
+          </label>
+        </div>
+
+        <!-- Connected Players Grid -->
+        <div>
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2.5">Connected Party Phones (Live Presence)</div>
+          <div id="gm-players-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        </div>
+
+        <!-- All-Table Broadcast Soundboard & Haptics -->
+        <div class="glass rounded-2xl p-4 space-y-3 border border-slate-800">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Broadcast to All Player Phones</span>
+            <span class="text-[11px] text-slate-400 font-mono">Web Audio Synth + Vibration</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <button data-bcast="thunder" class="gm-bcast-btn py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-left transition cursor-pointer">
+              <div class="text-xs font-bold text-white">Thunderclap</div>
+              <div class="text-[10px] text-slate-400">Storm crack + long rumble</div>
+            </button>
+            <button data-bcast="clash" class="gm-bcast-btn py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-left transition cursor-pointer">
+              <div class="text-xs font-bold text-rose-300">Ambush Clash</div>
+              <div class="text-[10px] text-slate-400">Steel ring + sharp buzz</div>
+            </button>
+            <button data-bcast="magic" class="gm-bcast-btn py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-left transition cursor-pointer">
+              <div class="text-xs font-bold text-cyan-300">Arcane Chime</div>
+              <div class="text-[10px] text-slate-400">Mystic chord + soft pulse</div>
+            </button>
+            <button data-bcast="jolt" class="gm-bcast-btn py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-left transition cursor-pointer">
+              <div class="text-xs font-bold text-amber-300">Carriage Jolt</div>
+              <div class="text-[10px] text-slate-400">Heavy bump + table shake</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Recent Cue Log -->
+        <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-3">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Recent Sent Cues</div>
+          <div id="gm-cue-log" class="text-xs font-mono text-slate-400 space-y-1 max-h-28 overflow-y-auto custom-scroll">
+            <div>Ready — open a second tab in Player View (or scan Player QR) to see live status.</div>
+          </div>
         </div>
       </div>
     </section>
@@ -695,6 +758,15 @@
             if (!ev.data) return;
             if (ev.data.type === 'HIT_EVENT') {
               applyDamageHit(ev.data.slot, ev.data.dmg || 5, false);
+              return;
+            }
+            if (ev.data.type === 'PLAYER_PING') {
+              connectedPlayers[ev.data.slot] = { lastSeen: performance.now(), subMode: ev.data.subMode || 'sheet' };
+              if (state.mode === 'gmpanel') renderGMPanel();
+              return;
+            }
+            if (ev.data.type === 'GM_CUE') {
+              handleIncomingGMCue(ev.data.targetSlot, ev.data.cue);
               return;
             }
             if (ev.data.type !== 'SYNC_STATE') return;
@@ -1986,13 +2058,16 @@
         const gmBar = document.getElementById('gm-bar');
 
         const pPlayer = document.getElementById('pane-player');
+        const pGm = document.getElementById('pane-gmpanel');
         const showWindowForPlayer = (mode === 'player' && state.playerSubMode === 'pov');
-        pProj.classList.toggle('hidden', mode === 'window' || mode === 'tracker' || mode === 'player');
-        pWin.classList.toggle('hidden', mode === 'projector' || mode === 'tracker' || (mode === 'player' && !showWindowForPlayer));
+        pProj.classList.toggle('hidden', mode === 'window' || mode === 'tracker' || mode === 'player' || mode === 'gmpanel');
+        pWin.classList.toggle('hidden', mode === 'projector' || mode === 'tracker' || mode === 'gmpanel' || (mode === 'player' && !showWindowForPlayer));
         pTrk.classList.toggle('hidden', mode !== 'tracker');
         pPlayer.classList.toggle('hidden', mode !== 'player');
+        pGm.classList.toggle('hidden', mode !== 'gmpanel');
         document.getElementById('pl-sheet-view').classList.toggle('hidden', showWindowForPlayer);
-        gmBar.classList.toggle('hidden', mode === 'projector' || mode === 'tracker' || mode === 'player');
+        gmBar.classList.toggle('hidden', mode === 'projector' || mode === 'tracker' || mode === 'player' || mode === 'gmpanel');
+        if (mode === 'gmpanel') renderGMPanel();
 
         document.querySelectorAll('.mode-btn').forEach((b) => {
           const active = b.dataset.mode === mode;
@@ -2108,7 +2183,27 @@
           : 'Drag to orbit · Scroll to zoom · Synced live with table';
       });
 
-      document.getElementById('btn-gyro').addEventListener('click', () => {
+      async function requestIOSGyroPermission() {
+        if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+          try {
+            const res = await DeviceOrientationEvent.requestPermission();
+            if (res !== 'granted') {
+              showToast('iOS Motion permission denied — enable in Safari Settings');
+              return false;
+            }
+          } catch (_) {
+            showToast('Tap Enable iOS Gyro & Sound over HTTPS on iPhone');
+            return false;
+          }
+        }
+        return true;
+      }
+
+      document.getElementById('btn-gyro').addEventListener('click', async () => {
+        if (!state.gyroEnabled) {
+          const ok = await requestIOSGyroPermission();
+          if (!ok) return;
+        }
         state.gyroEnabled = !state.gyroEnabled;
         const b = document.getElementById('btn-gyro');
         b.textContent = state.gyroEnabled ? 'Gyro: ON' : 'Gyro: OFF';
@@ -2256,7 +2351,7 @@
 
       // URL hash routing (#projector, #window, #split)
       const hash = (window.location.hash || '').replace('#', '').toLowerCase();
-      if (hash === 'projector' || hash === 'window' || hash === 'split' || hash === 'tracker') {
+      if (hash === 'projector' || hash === 'window' || hash === 'split' || hash === 'tracker' || hash === 'gmpanel') {
         state.mode = hash;
       }
 
@@ -2410,8 +2505,16 @@
         renderPlayerSheet();
       });
       document.getElementById('btn-pl-sheet').addEventListener('click', () => setPlayerSubMode('sheet'));
-      document.getElementById('btn-pl-pov').addEventListener('click', () => setPlayerSubMode('pov'));
-      document.getElementById('btn-pl-go-pov-big').addEventListener('click', () => setPlayerSubMode('pov'));
+      document.getElementById('btn-pl-pov').addEventListener('click', async () => {
+        ensureAudioCtx();
+        await requestIOSGyroPermission();
+        setPlayerSubMode('pov');
+      });
+      document.getElementById('btn-pl-go-pov-big').addEventListener('click', async () => {
+        ensureAudioCtx();
+        await requestIOSGyroPermission();
+        setPlayerSubMode('pov');
+      });
       document.getElementById('btn-pl-heal').addEventListener('click', () => {
         const p = PLAYER_PROFILES[state.playerSlot];
         if (p) { p.hp = Math.min(p.maxHp, p.hp + 5); renderPlayerSheet(); }
@@ -2487,6 +2590,242 @@
         if (m) state.playerSlot = Number(m[1]);
         state.mode = 'player';
       }
+      // =========================================================================
+      // 6. WEB AUDIO SFX SYNTH + LIVE CONNECTED PLAYERS + GM DIRECTOR PANEL
+      // =========================================================================
+      let audioCtx = null;
+      const connectedPlayers = {}; // slot -> { lastSeen, subMode }
+
+      function ensureAudioCtx() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playCueSound(kind) {
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        const t = ctx.currentTime;
+
+        if (kind === 'hit' || kind === 'jolt') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(kind === 'hit' ? 140 : 95, t);
+          osc.frequency.exponentialRampToValueAtTime(34, t + 0.24);
+          gain.gain.setValueAtTime(0.35, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.26);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(t); osc.stop(t + 0.27);
+        } else if (kind === 'heartbeat') {
+          [0, 0.24].forEach((offset, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(idx === 0 ? 64 : 52, t + offset);
+            osc.frequency.exponentialRampToValueAtTime(32, t + offset + 0.16);
+            gain.gain.setValueAtTime(0.45, t + offset);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + offset + 0.18);
+            osc.connect(gain).connect(ctx.destination);
+            osc.start(t + offset); osc.stop(t + offset + 0.19);
+          });
+        } else if (kind === 'whisper') {
+          // Soft eerie filtered noise + high harmonic
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(620, t);
+          osc.frequency.exponentialRampToValueAtTime(390, t + 0.45);
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.linearRampToValueAtTime(0.14, t + 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.48);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(t); osc.stop(t + 0.5);
+        } else if (kind === 'heal' || kind === 'magic') {
+          const notes = kind === 'heal' ? [523.25, 659.25, 783.99] : [440, 554.37, 659.25, 880];
+          notes.forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, t + i * 0.08);
+            gain.gain.setValueAtTime(0.16, t + i * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + i * 0.08 + 0.45);
+            osc.connect(gain).connect(ctx.destination);
+            osc.start(t + i * 0.08); osc.stop(t + i * 0.08 + 0.48);
+          });
+        } else if (kind === 'thunder' || kind === 'clash') {
+          const dur = kind === 'thunder' ? 0.85 : 0.35;
+          const bufLen = Math.floor(ctx.sampleRate * dur);
+          const buf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
+          const ch = buf.getChannelData(0);
+          for (let i = 0; i < bufLen; i++) ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufLen * 0.35));
+          const noise = ctx.createBufferSource();
+          noise.buffer = buf;
+          const filt = ctx.createBiquadFilter();
+          filt.type = kind === 'thunder' ? 'lowpass' : 'bandpass';
+          filt.frequency.setValueAtTime(kind === 'thunder' ? 280 : 1800, t);
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(0.35, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+          noise.connect(filt).connect(gain).connect(ctx.destination);
+          noise.start(t);
+        } else if (kind === 'vibrate') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(120, t);
+          gain.gain.setValueAtTime(0.14, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(t); osc.stop(t + 0.13);
+        }
+      }
+
+      const VIBRATE_PATTERNS = {
+        hit: [180, 70, 220],
+        vibrate: [80, 60, 80],
+        whisper: [45, 90, 45],
+        heartbeat: [110, 120, 160],
+        heal: [60, 40, 60],
+        thunder: [240, 80, 320],
+        clash: [120, 40, 120],
+        magic: [60, 50, 90],
+        jolt: [220, 50, 150]
+      };
+
+      function handleIncomingGMCue(targetSlot, cue) {
+        const isForMe = (targetSlot === 'all') || (state.mode === 'player' && state.playerSlot === targetSlot);
+        if (!isForMe) return;
+        playCueSound(cue);
+        if (navigator.vibrate && VIBRATE_PATTERNS[cue]) {
+          try { navigator.vibrate(VIBRATE_PATTERNS[cue]); } catch (_) {}
+        }
+        if (cue === 'heal' && targetSlot !== 'all') {
+          const p = PLAYER_PROFILES[targetSlot];
+          if (p) { p.hp = Math.min(p.maxHp, p.hp + 5); renderPlayerSheet(); }
+        }
+        const cueLabels = {
+          vibrate: 'GM nudged your phone',
+          whisper: 'A cold whisper echoes nearby…',
+          heartbeat: 'Your pulse races…',
+          heal: '+5 HP Restored!',
+          thunder: 'Thunder shakes the sky!',
+          clash: 'Steel clashes in the dark!',
+          magic: 'Arcane energy shimmers!',
+          jolt: 'The carriage jolts violently!'
+        };
+        if (cueLabels[cue]) showToast(cueLabels[cue]);
+      }
+
+      function appendGMLog(msg) {
+        const log = document.getElementById('gm-cue-log');
+        if (!log) return;
+        const row = document.createElement('div');
+        const ts = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        row.textContent = `[${ts}] ${msg}`;
+        log.prepend(row);
+      }
+
+      function sendGMCue(targetSlot, cue) {
+        if (document.getElementById('chk-gm-preview-sfx').checked) {
+          playCueSound(cue);
+        }
+        if (cue === 'hit' && typeof targetSlot === 'number') {
+          applyDamageHit(targetSlot, 5, true);
+          appendGMLog(`HIT (-5 HP + Flash + Vibrate) -> Player #${targetSlot}`);
+          if (state.mode === 'gmpanel') renderGMPanel();
+          return;
+        }
+        if (cue === 'heal' && typeof targetSlot === 'number') {
+          const p = PLAYER_PROFILES[targetSlot];
+          if (p) { p.hp = Math.min(p.maxHp, p.hp + 5); }
+        }
+        if (syncChannel) {
+          try { syncChannel.postMessage({ type: 'GM_CUE', targetSlot, cue }); } catch (_) {}
+        }
+        appendGMLog(`Sent "${cue}" -> ${targetSlot === 'all' ? 'ALL PHONES' : 'Player #' + targetSlot}`);
+        showToast(`Sent ${cue} to ${targetSlot === 'all' ? 'all phones' : 'Player #' + targetSlot}`);
+        if (state.mode === 'gmpanel') renderGMPanel();
+      }
+
+      function renderGMPanel() {
+        const grid = document.getElementById('gm-players-grid');
+        if (!grid) return;
+        const now = performance.now();
+        grid.innerHTML = '';
+        for (const slot of [1, 2, 3, 4]) {
+          const p = PLAYER_PROFILES[slot];
+          const conn = connectedPlayers[slot];
+          const isOnline = conn && (now - conn.lastSeen < 5500);
+          const pct = Math.max(0, Math.min(100, (p.hp / p.maxHp) * 100));
+          const card = document.createElement('div');
+          card.className = 'glass rounded-2xl p-3.5 space-y-3 border border-slate-800';
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full text-slate-950 font-mono font-bold text-xs flex items-center justify-center" style="background:${p.color}">${slot}</span>
+                <div>
+                  <div class="text-sm font-bold text-white leading-tight">${p.name}</div>
+                  <div class="text-[10px] text-slate-400">${isOnline ? (conn.subMode === 'pov' ? 'In Gyro POV' : 'On Sheet') : 'Waiting for QR'}</div>
+                </div>
+              </div>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full ${isOnline ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-slate-800 text-slate-400'}">${isOnline ? 'ONLINE' : 'OFFLINE'}</span>
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px] font-mono mb-1">
+                <span class="text-slate-400">HP</span>
+                <span class="${pct <= 35 ? 'text-rose-300' : 'text-emerald-300'}">${p.hp}/${p.maxHp}</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-900 overflow-hidden">
+                <div class="h-full ${pct <= 35 ? 'bg-rose-500' : 'bg-emerald-500'}" style="width:${pct}%"></div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button data-gm-slot="${slot}" data-gm-cue="hit" class="gm-act-btn py-1.5 px-2 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-500/40 text-[11px] font-semibold cursor-pointer">Hit (H+${slot})</button>
+              <button data-gm-slot="${slot}" data-gm-cue="vibrate" class="gm-act-btn py-1.5 px-2 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-500/40 text-[11px] font-semibold cursor-pointer">Vibrate</button>
+              <button data-gm-slot="${slot}" data-gm-cue="whisper" class="gm-act-btn py-1.5 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 text-[11px] font-medium cursor-pointer">Whisper</button>
+              <button data-gm-slot="${slot}" data-gm-cue="heartbeat" class="gm-act-btn py-1.5 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-medium cursor-pointer">Heartbeat</button>
+            </div>
+            <button data-gm-slot="${slot}" data-gm-cue="heal" class="gm-act-btn w-full py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-[11px] font-medium cursor-pointer">+5 Heal Chime</button>
+          `;
+          grid.appendChild(card);
+        }
+        grid.querySelectorAll('.gm-act-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            sendGMCue(Number(btn.dataset.gmSlot), btn.dataset.gmCue);
+          });
+        });
+      }
+
+      document.querySelectorAll('.gm-bcast-btn').forEach((btn) => {
+        btn.addEventListener('click', () => sendGMCue('all', btn.dataset.bcast));
+      });
+
+      // Player View 1-tap iOS Gyro + Web Audio unlock
+      document.getElementById('btn-pl-unlock').addEventListener('click', async () => {
+        ensureAudioCtx();
+        const ok = await requestIOSGyroPermission();
+        playCueSound('magic');
+        document.getElementById('btn-pl-unlock').textContent = ok ? 'iOS Gyro & Sound Ready' : 'Sound Ready';
+        showToast(ok ? 'iOS Gyroscope & Sound Cues unlocked!' : 'Sound unlocked (Gyro requires HTTPS on iOS)');
+      });
+
+      // Player presence heartbeat every 2 seconds while in Player View
+      setInterval(() => {
+        if (state.mode === 'player' && syncChannel) {
+          try {
+            syncChannel.postMessage({ type: 'PLAYER_PING', slot: state.playerSlot, subMode: state.playerSubMode });
+          } catch (_) {}
+        } else if (state.mode === 'gmpanel') {
+          renderGMPanel();
+        }
+      }, 2000);
+
       renderPlayerSheet();
 
       if (window.lucide) lucide.createIcons();
